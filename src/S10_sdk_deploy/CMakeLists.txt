@@ -59,7 +59,12 @@ set(CMAKE_INSTALL_RPATH
 
 file(GLOB_RECURSE STATE_MACHINE_SRC "state_machine/*.c*")
 
-add_executable(rl_deploy main.cpp ${STATE_MACHINE_SRC})
+add_executable(rl_deploy main.cpp ${STATE_MACHINE_SRC} run_policy/s10_gains.cpp)
+target_compile_definitions(rl_deploy PRIVATE S10_SEPARATE_GAINS=1)
+# Tune the eight constants without re-parsing ROS, Eigen, or ONNX Runtime.
+if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.16)
+  set_source_files_properties(run_policy/s10_gains.cpp PROPERTIES SKIP_UNITY_BUILD_INCLUSION ON)
+endif()
 
 add_library(onnxruntime SHARED IMPORTED)
 set_target_properties(onnxruntime PROPERTIES IMPORTED_LOCATION "${THIRD_PARTY}/onnxruntime//${BUILD_PLATFORM}/lib/libonnxruntime.so")
