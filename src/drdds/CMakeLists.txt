@@ -37,20 +37,6 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   DEPENDENCIES geometry_msgs std_msgs sensor_msgs
 )
 
-# Every source belongs to the same generated target as before. CMake can
-# share header parsing across its per-message files without changing rosidl.
-if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.16)
-  get_property(_drdds_targets DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
-  foreach(_target IN LISTS _drdds_targets)
-    get_target_property(_kind "${_target}" TYPE)
-    if(_kind MATCHES "^(OBJECT|SHARED|STATIC|MODULE)_LIBRARY$" AND
-       _target MATCHES "^drdds__rosidl_")
-      set_target_properties("${_target}" PROPERTIES
-        UNITY_BUILD ON UNITY_BUILD_BATCH_SIZE 24)
-    endif()
-  endforeach()
-endif()
-
 ament_export_dependencies(rosidl_default_runtime)
 ament_package()
 
