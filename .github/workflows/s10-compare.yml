@@ -1,0 +1,33 @@
+name: S10 native ARM build comparison
+on:
+  push:
+    branches: [s10/jazzy-build]
+    paths:
+      - "src/drdds/**"
+      - "src/S10_sdk_deploy/**"
+      - "build-study/**"
+      - ".github/workflows/s10-compare.yml"
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.repository == 'windsup516/sdk_deploy' && github.event.repository.private == false
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Run clean and incremental builds using the same native ROS environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = aarch64
+          mkdir -p "$RUNNER_TEMP"/s10/{base,trial}
+          git archive aebe93a7db39ecfec01af40ba269b8456b733d94 | tar -xf - -C "$RUNNER_TEMP/s10/base"
+          git archive HEAD | tar -xf - -C "$RUNNER_TEMP/s10/trial"
+          docker pull ros:jazzy-ros-base
+          docker image inspect ros:jazzy-ros-base --format '{{.Architecture}} {{.RepoDigests}}'
+          docker run --rm --network none --cpus 4 -v "$RUNNER_TEMP/s10:/work" -w /work \
+            ros:jazzy-ros-base bash trial/build-study/measure.sh

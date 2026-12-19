@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Run from a fresh parent containing separate, disposable base and trial trees.
+set -eo pipefail
+root=$PWD
+test -d base/src/drdds && test -d trial/src/drdds || exit 2
+for dir in base trial; do
+    for sub in build install log; do
+        if test -e "$dir/$sub"; then echo "not a clean workspace: $dir/$sub"; exit 2; fi
+    done
+done
+diff -qr base/src/drdds/msg trial/src/drdds/msg
+diff -qr base/src/drdds/srv trial/src/drdds/srv
+diff -qr base/src/S10_sdk_deploy/third_party trial/src/S10_sdk_deploy/third_party
+diff -qr base/src/S10_sdk_deploy/policy trial/src/S10_sdk_deploy/policy
+uname -m
+nproc
+cmake --version
+c++ --version
+echo "ROS $ROS_DISTRO"
+command -v colcon
+export CCACHE_DISABLE=1 CMAKE_BUILD_PARALLEL_LEVEL=4 MAKEFLAGS=-j4
+export COLCON_LOG_LEVEL=info
+case "$(uname -m)" in
+    aarch64) export ARCH=arm;;
+    x86_64) export ARCH=x86;;
+    *) exit 2;;
+esac
+for dir in base trial; do
+    cd "$root/$dir"
+    for kind in full edit; do
+        echo "=== $dir $kind ==="
+        if test "$kind" = edit; then
+            python3 "$root/trial/build-study/change.py"
+        fi
+        python3 "$root/trial/build-study/timed.py" "$kind" \
+            colcon build --packages-up-to s10_sdk_deploy --cmake-args "-DBUILD_PLATFORM=$ARCH"
+        test -x install/s10_sdk_deploy/lib/s10_sdk_deploy/rl_deploy
+        find install/drdds -type f -printf '%P\n' | LC_ALL=C sort > "$kind.files.txt"
+        echo "Installed files: $(wc -l < "$kind.files.txt")"
+        grep -h -E 'Building (C|CXX)|Linking |Generating |Built target' log/latest_build/{drdds,s10_sdk_deploy}/stdout.log | tail -28 || true
+        if test "$kind" = full; then
+            find build -type f -name '*.o' -printf '%T+ %P\n' | sort | tail -12
+            find build -name flags.make -path '*rl_deploy.dir*' -exec grep 'CXX_FLAGS' {} \;
+            find build/drdds -name 'flags.make' | sort | head -24
+        fi
+    done
+done
+cd "$root"
+diff -u base/full.files.txt trial/full.files.txt
+diff -u base/edit.files.txt trial/edit.files.txt
+python3 - <<'PY'
+from pathlib import Path
+for k in ("full", "edit"):
+    a,b=[float(Path(path, k+".seconds").read_text()) for path in ("base","trial")]
+    print(f"{k}: {a:.3f} -> {b:.3f} s, ratio {b/a:.3%}")
+PY
