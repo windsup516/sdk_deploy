@@ -8,8 +8,7 @@ for dir in base trial; do
     ort="$package/third_party/onnxruntime/$ARCH"
     (
         source install/setup.bash
-        python3 "$root/trial/build-study/check_messages.py" > messages.txt
-        wc -l messages.txt
+        python3 "$root/trial/build-study/check_messages.py" write "$root/$dir.cdr"
         ldd install/s10_sdk_deploy/lib/s10_sdk_deploy/rl_deploy > bindings.txt
         if grep 'not found' bindings.txt; then exit 1; fi
     )
@@ -29,7 +28,25 @@ for dir in base trial; do
     done
 done
 cd "$root"
-diff -u base/messages.txt trial/messages.txt
+# Transport bytes can contain alignment padding. Verify every field after
+# decoding the other build's bytes and report byte-level deltas separately.
+for pair in "base trial" "trial base"; do
+    read -r reader writer <<< "$pair"
+    (
+        cd "$root/$reader"
+        source install/setup.bash
+        python3 "$root/trial/build-study/check_messages.py" read "$root/$writer.cdr"
+    )
+done
+python3 - <<'PYDELTA'
+from pathlib import Path
+for f in sorted(Path("base.cdr").glob("*.cdr")):
+    a,b=f.read_bytes(),(Path("trial.cdr")/f.name).read_bytes()
+    if len(a)!=len(b):
+        raise RuntimeError("Encoded size differs: "+f.name)
+    if a!=b:
+        print("Byte offsets with the same decoded fields:", f.name, [i for i,(m,n) in enumerate(zip(a,b)) if m!=n])
+PYDELTA
 for kind in full edit; do cmp "base/$kind.trace" "trial/$kind.trace"; done
 if cmp -s trial/full.trace trial/edit.trace; then exit 1; fi
-echo "PASS: serialized ROS messages and corresponding ONNX outputs (full and edit) agree."
+echo "PASS: decoded ROS fields and corresponding ONNX outputs (full and edit) agree."
