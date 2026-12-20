@@ -11,6 +11,10 @@
  */
 #pragma once
 
+#ifdef S10_TOPIC_UNITS
+#include "topic_inputs.hpp"
+#endif
+
 #include "user_command_interface.h"
 #include "drdds/msg/steer.hpp"
 #include "std_msgs/msg/string.hpp"
@@ -118,14 +122,24 @@ public:
         }
 
         // 订阅 /STEER 话题（轴指令），参考 basic_server 发出端
+#ifdef S10_TOPIC_UNITS
+        steer_sub_ = s10_topics::listen<drdds::msg::Steer>(
+            node_, "/STEER", std::bind(&DdsCommandInterface::SteerCallback, this, std::placeholders::_1));
+#else
         steer_sub_ = node_->create_subscription<drdds::msg::Steer>(
             "/STEER", 10,
             std::bind(&DdsCommandInterface::SteerCallback, this, std::placeholders::_1));
+#endif
 
         // 订阅 /GAMEPAD_KEY 话题（按键），参考 basic_server 发出端
+#ifdef S10_TOPIC_UNITS
+        key_sub_ = s10_topics::listen<std_msgs::msg::String>(
+            node_, "/GAMEPAD_KEY", std::bind(&DdsCommandInterface::KeyCallback, this, std::placeholders::_1));
+#else
         key_sub_ = node_->create_subscription<std_msgs::msg::String>(
             "/GAMEPAD_KEY", 10,
             std::bind(&DdsCommandInterface::KeyCallback, this, std::placeholders::_1));
+#endif
 
         std::cout << "\n╔════════════════════════════════════════════════╗\n"
                   << "║              DDS COMMAND INTERFACE              ║\n"

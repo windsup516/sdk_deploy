@@ -11,6 +11,10 @@
 
 #pragma once
 
+#ifdef S10_TOPIC_UNITS
+#include "topic_inputs.hpp"
+#endif
+
 
 #include "common_types.h"
 #include "robot_interface.h"
@@ -125,12 +129,27 @@ public:
         battery_data_.resize(BATTERY_DATA_SIZE);
 
         joint_cmd_pub_ = node_->create_publisher<drdds::msg::JointsDataCmd>("/JOINTS_CMD", 10);
+#ifdef S10_TOPIC_UNITS
+        joint_data_sub_ = s10_topics::listen<drdds::msg::JointsData>(
+            node_, "/JOINTS_DATA", std::bind(&DdsInterface::Handler, this,std::placeholders::_1));
+#else
         joint_data_sub_ = node_->create_subscription<drdds::msg::JointsData>("/JOINTS_DATA", 10,
                                     std::bind(&DdsInterface::Handler, this,std::placeholders::_1));
+#endif
+#ifdef S10_TOPIC_UNITS
+        imu_data_sub_ = s10_topics::listen<drdds::msg::ImuData>(
+            node_, "/IMU_DATA", std::bind(&DdsInterface::HandlerIMU, this, std::placeholders::_1));
+#else
         imu_data_sub_ = node_->create_subscription<drdds::msg::ImuData>("/IMU_DATA", 10,
                                     std::bind(&DdsInterface::HandlerIMU, this, std::placeholders::_1));
+#endif
+#ifdef S10_TOPIC_UNITS
+        health_data_sub_ = s10_topics::listen<drdds::msg::BatteryData>(
+            node_, "/BATTERY_DATA", std::bind(&DdsInterface::HandlerHealth, this, std::placeholders::_1));
+#else
         health_data_sub_ = node_->create_subscription<drdds::msg::BatteryData>("/BATTERY_DATA", 10,
                                     std::bind(&DdsInterface::HandlerHealth, this, std::placeholders::_1));
+#endif
         
         sleep(1);
 

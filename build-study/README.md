@@ -28,3 +28,9 @@ with `-DS10_OVERLAP=OFF` in a fresh build tree.
 Use `--packages-up-to` for every overlapped build, including edits. Building
 only the second package would skip the compiler dependency checks for the
 first stage. One workspace must use the same toolchain, platform and profile.
+
+The comparison workflow also runs a separate, untimed loopback check of the
+[public low-speed controller](https://github.com/windsup516/s10-precision-gait/tree/28fa8ddd0764c96b6cb03316a9b4e83d0157d804/tests/ros).
+That check uses a fresh copy of upstream aebe93a and its original ROS interfaces.
+It does not use either benchmark workspace. Results for that fixture cannot
+establish that the new compilation layout passed a live transport test.
