@@ -1,6 +1,8 @@
 #pragma once
 #include <climits>
+#ifndef S10_GAMEPAD_INPUT
 #include "basic_function.hpp"
+#endif
 #include "user_command_interface.h"
 using namespace interface;
 #include "udp_server.hpp"

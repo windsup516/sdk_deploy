@@ -33,6 +33,7 @@
 #include "heartbeat.hpp"
 #include "json.hpp"
 #include "user_command_interface.h"
+#include "s10_feedback.hpp"
 
 using json = nlohmann::json;
 
@@ -415,21 +416,21 @@ private:
                         KeyCode code = keyMap[keyStr];
                         switch (code) {
                             case KeyCode::L1:
-                                if (msfb_->GetCurrentState() == RobotMotionState::WaitingForStand 
-                                    || msfb_->GetCurrentState() == RobotMotionState::LieDown) {
+                                if (s10input::read_state(msfb_) == RobotMotionState::WaitingForStand
+                                    || s10input::read_state(msfb_) == RobotMotionState::LieDown) {
                                     usr_cmd_->target_mode = uint8_t(RobotMotionState::StandingUp);
                                     std::cout << "[MODE] Standing Up\n";
                                 }
                                 break;
                             case KeyCode::L2:
-                                if (msfb_->GetCurrentState() == RobotMotionState::StandingUp) {
+                                if (s10input::read_state(msfb_) == RobotMotionState::StandingUp) {
                                     usr_cmd_->target_mode = uint8_t(RobotMotionState::RLControlMode);
                                     std::cout << "[MODE] RL Control\n";
                                 }
                                 break;
                             case KeyCode::R1:
-                                if (msfb_->GetCurrentState() == RobotMotionState::StandingUp
-                                    || msfb_->GetCurrentState() == RobotMotionState::RLControlMode) {
+                                if (s10input::read_state(msfb_) == RobotMotionState::StandingUp
+                                    || s10input::read_state(msfb_) == RobotMotionState::RLControlMode) {
                                     usr_cmd_->target_mode = uint8_t(RobotMotionState::LieDown);
                                     std::cout << "[MODE] Lie Down\n";
                                 }

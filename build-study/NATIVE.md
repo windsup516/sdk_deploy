@@ -28,3 +28,23 @@ GNU Make checks the shared stage using a recursive make with the same
 jobserver. This avoids a second explicit -j option inherited from
 CMAKE_BUILD_PARALLEL_LEVEL. The application-only check fails on a
 jobserver warning in either build.
+
+## Input and mode feedback
+
+In the shared Jazzy build, compile the gamepad JSON input independently
+of Eigen. Only the controller and transport compile the feedback layout.
+Each gamepad mode read calls the original getter via a small out-of-line
+function built alongside the controller and the numerical parameters.
+Use Eigen's Geometry and LU modules for the controller, including the same
+quaternion and matrix inverse operations. Keep the normal Dense header
+for standalone SDK consumers.
+
+After both timings, run `bash trial/build-study/gamepad.sh` from the parent
+of the two source trees. The fixture runs entirely in memory. It compares
+the base, standalone candidate and split candidate for four keys in five
+states, checking every result and each returned status. It also checks
+two steering updates, including an omitted yaw field, and the absence of a
+reply on a successful steering operation. It opens no network sockets.
+The compiler dependency records from the timed program independently
+check which files each group actually consumed. These checks do not
+exercise a physical gamepad or measure network delivery.

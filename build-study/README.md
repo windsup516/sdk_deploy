@@ -70,8 +70,9 @@ The regular generator still produces every type. Place children before
 parents in each C++ support library so a member's specialization is visible
 before it is used. The 21 Python converters share one C unit. The C type
 descriptions and the three separate Python module entry points keep
-their original linkage. The same Make pool builds the combined gamepad
-sources and the two transport sources. No generated code is checked in.
+their original linkage. The same Make pool builds the controller with its numerical parameters,
+an independent gamepad input and the two transport sources. No generated
+code is checked in.
 
 ## Earlier Python generation and C description compilation
 

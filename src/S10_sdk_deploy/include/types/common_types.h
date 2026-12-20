@@ -3,10 +3,16 @@
 
 // Components use vectors and matrices, without decompositions or rotations.
 // Keep the complete Eigen umbrella for the controller and standalone callers.
-#ifdef S10_COMPONENT_CORE_ONLY
+// Commands and framing below contain no Eigen objects.
+#ifndef S10_GAMEPAD_INPUT
+#if defined(S10_COMPONENT_CORE_ONLY)
 #include <Eigen/Core>
+#elif defined(S10_CONTROL_MATH)
+#include <Eigen/Geometry>
+#include <Eigen/LU>
 #else
 #include <Eigen/Dense>
+#endif
 #endif
 #include <cstring>
 #include <iostream>
@@ -36,6 +42,7 @@
 
 
 namespace types {
+#ifndef S10_GAMEPAD_INPUT
 using Vec3f = Eigen::Vector3f;
 using Vec3d = Eigen::Vector3d;
 using Vec4f = Eigen::Vector4f;
@@ -92,6 +99,8 @@ struct RobotAction {
     }
 };
 
+
+#endif  // S10_GAMEPAD_INPUT
 
 struct UserCommand {
     double time_stamp;
