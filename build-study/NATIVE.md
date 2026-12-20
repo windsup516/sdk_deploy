@@ -18,9 +18,13 @@ the original CMake install environment immediately afterwards. Run
 permissions and manifest entries in a temporary fixture. The full comparison
 also checks the actual installed bytes before and after the gain edit.
 
-
 The separate application check runs after both the measurements and the
 runtime checks. It reverts the two gains in the disposable trial workspace,
 rebuilds only the app and verifies that both the object and the installed
 program match their unedited copies. It also checks a second gain change
 in the same build directory.
+
+GNU Make checks the shared stage using a recursive make with the same
+jobserver. This avoids a second explicit -j option inherited from
+CMAKE_BUILD_PARALLEL_LEVEL. The application-only check fails on a
+jobserver warning in either build.

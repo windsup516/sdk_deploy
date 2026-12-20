@@ -42,8 +42,8 @@ establish that the new compilation layout passed a live transport test.
 ## Shared Jazzy receiver
 
 On ROS 2 Jazzy, a second opt-in build uses
-`-DS10_OVERLAP=ON -DS10_COMPACT_ENDPOINTS=ON`. Both switches are off by
-default. Build the entire workspace, including drdds. Each of the five
+`-DS10_OVERLAP=ON -DS10_COMPACT_ENDPOINTS=ON`. The native Jazzy ARM workspace selects both switches. They are off
+by default for other configurations. Build the entire workspace, including drdds. Each of the five
 subscriptions still allocates its own generated C++ type, supplies its type
 support handle and invokes its original callback. The one shared receiver
 accepts native ROS messages directly from the executor. The sender passes

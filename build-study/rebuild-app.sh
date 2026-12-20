@@ -14,7 +14,12 @@ mapfile -t objects < <(find build -name s10_gains.cpp.o -type f)
 test "${#objects[@]}" -eq 1
 for target in full edit; do
     cp "$target.policy/s10_gains.inc" src/S10_sdk_deploy/run_policy/s10_gains.inc
-    colcon build --packages-select s10_sdk_deploy --cmake-args -DBUILD_PLATFORM=arm
+    colcon build --packages-select s10_sdk_deploy --cmake-args -DBUILD_PLATFORM=arm \
+        2>&1 | tee "$target.app-build.log"
+    if grep -Ei 'warning: .*jobserver' "$target.app-build.log"; then
+        echo "Recursive Make lost its parent job pool" >&2
+        exit 1
+    fi
     cmp "$target.gains.o" "${objects[0]}"
     cmp "$target.rl_deploy" build/drdds/s10-stage/rl_deploy
     cmp "$target.rl_deploy" "$program"

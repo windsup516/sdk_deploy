@@ -22,12 +22,15 @@ endif()
 # ask the original CMake graph to check all compiler dependencies, too.
 # With both packages selected, this traverses an up-to-date graph.
 get_filename_component(_s10_stage_build "${_stage}" DIRECTORY)
-if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.28)
-  set(_s10_make_pool JOB_SERVER_AWARE TRUE)
+if(CMAKE_GENERATOR STREQUAL "Unix Makefiles")
+  # Recursive make uses the parent's token pool. A second cmake --build
+  # would reapply CMAKE_BUILD_PARALLEL_LEVEL, starting another -j pool.
+  set(_s10_refresh $(MAKE) -C "${_s10_stage_build}" rl_deploy)
+else()
+  set(_s10_refresh "${CMAKE_COMMAND}" --build "${_s10_stage_build}" --target rl_deploy)
 endif()
 add_custom_target(s10_refresh_app ALL
-  COMMAND "${CMAKE_COMMAND}" --build "${_s10_stage_build}" --target rl_deploy
-  ${_s10_make_pool} VERBATIM
+  COMMAND ${_s10_refresh} VERBATIM
   COMMENT "Checking the staged S10 executable and its dependencies")
 
 # A small gain change can relink the program within the same second.
