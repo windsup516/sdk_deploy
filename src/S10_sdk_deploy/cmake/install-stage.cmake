@@ -1,0 +1,21 @@
+# This package still owns its ament index, package.xml and executable.
+# All native targets have been configured and built by the shared job pool.
+if(NOT S10_OVERLAP)
+  message(FATAL_ERROR "S10_STAGE_LINK requires S10_OVERLAP")
+endif()
+find_package(ament_cmake REQUIRED)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+set(BUILD_PLATFORM "x86" CACHE STRING "Target platform (x86 or arm)")
+set(_stage "${CMAKE_BINARY_DIR}/../drdds/s10-stage")
+if(NOT EXISTS "${_stage}/app.cmake")
+  message(FATAL_ERROR "Build both packages together with --packages-up-to s10_sdk_deploy")
+endif()
+include("${_stage}/app.cmake")
+get_filename_component(_here "${CMAKE_CURRENT_SOURCE_DIR}" REALPATH)
+if(NOT _here STREQUAL s10_tree OR NOT BUILD_PLATFORM STREQUAL s10_platform
+    OR NOT CMAKE_BUILD_TYPE STREQUAL s10_profile OR NOT EXISTS "${s10_program}")
+  message(FATAL_ERROR "Expected the executable from the matching native workspace build")
+endif()
+install(PROGRAMS "${s10_program}" DESTINATION lib/${PROJECT_NAME})

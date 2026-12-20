@@ -1,5 +1,13 @@
 cmake_minimum_required(VERSION 3.10)
 
+option(S10_STAGE_LINK "Link the executable in the shared native build" OFF)
+if(S10_STAGE_LINK)
+  project(s10_sdk_deploy LANGUAGES NONE)
+  include(cmake/install-stage.cmake)
+  ament_package()
+  return()
+endif()
+
 project(s10_sdk_deploy)
 
 # 设置C++标准

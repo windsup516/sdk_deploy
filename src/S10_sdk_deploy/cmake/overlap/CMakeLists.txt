@@ -1,6 +1,6 @@
 # Loaded only in an explicit, single-config, native workspace build.
 # Use the same build graph as rosidl so Make's jobserver is shared. Nothing
-# here is installed by drdds. The deploy package owns the final executable.
+# here is installed by drdds. The deploy package owns installation.
 if(NOT TARGET drdds__rosidl_generator_cpp OR CMAKE_CONFIGURATION_TYPES)
   message(FATAL_ERROR "S10_OVERLAP requires the ROSIDL C++ generator and a single-config build")
 endif()
@@ -64,6 +64,36 @@ if(S10_BATCH_GENERATED)
     "${_sdk}/state_machine/parameters/s10_control_parameters.cpp"
     PROPERTIES UNITY_GROUP local_input)
 endif()
+option(S10_STAGE_LINK "Link the executable in the shared native build" OFF)
+if(S10_STAGE_LINK)
+  # rclcpp and std_msgs have already been resolved in this directory.
+  # The local ROSIDL targets replace the installed drdds imports.
+  add_library(s10_ort SHARED IMPORTED)
+  set_target_properties(s10_ort PROPERTIES
+    IMPORTED_LOCATION "${THIRD_PARTY}/onnxruntime/${BUILD_PLATFORM}/lib/libonnxruntime.so")
+  set(CMAKE_EXE_LINKER_FLAGS "-Wl,--disable-new-dtags")
+  set(CMAKE_BUILD_WITH_INSTALL_RPATH TRUE)
+  set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
+  set(CMAKE_INSTALL_RPATH "${THIRD_PARTY}/onnxruntime/${BUILD_PLATFORM}/lib/"
+    ../lib/onnxruntime/ "${CMAKE_INSTALL_PREFIX}/lib")
+  add_executable(rl_deploy "${_sdk}/run_policy/s10_gains.cpp")
+  target_compile_definitions(rl_deploy PRIVATE S10_SEPARATE_GAINS=1 S10_SPLIT_COMPONENTS=1)
+  ament_target_dependencies(rl_deploy rclcpp std_msgs)
+  target_link_libraries(rl_deploy s10_transport s10_compute)
+  if(TARGET s10_executor)
+    target_link_libraries(rl_deploy s10_executor)
+  endif()
+  target_link_libraries(rl_deploy drdds__rosidl_typesupport_cpp
+    interface s10_ort -lpthread -lm -lrt -ldl -lstdc++)
+  file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/app.cmake" CONTENT
+"set(s10_tree [==[${_sdk}]==])
+set(s10_platform [==[${BUILD_PLATFORM}]==])
+set(s10_profile [==[${CMAKE_BUILD_TYPE}]==])
+set(s10_program [==[$<TARGET_FILE:rl_deploy>]==])
+")
+  return()
+endif()
+
 # A build-tree-only manifest works with isolated and merged installs.
 # Objects are inputs to the final linker and changes trigger relinking.
 file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/inputs.cmake" CONTENT

@@ -11,6 +11,10 @@ for dir in base trial; do
         python3 "$root/trial/build-study/check_messages.py" write "$root/$dir.cdr"
         ldd install/s10_sdk_deploy/lib/s10_sdk_deploy/rl_deploy > bindings.txt
         if grep 'not found' bindings.txt; then exit 1; fi
+        grep -F "libdrdds__rosidl_typesupport_cpp.so => $PWD/install/drdds/lib/" bindings.txt
+        grep -F "libonnxruntime.so" bindings.txt | grep -F "$ort/lib/"
+        if grep -F "$PWD/build/" bindings.txt; then exit 1; fi
+        awk '$2 == "=>" {print $1}' bindings.txt | LC_ALL=C sort -u > linked-libraries.txt
     )
     for kind in full edit; do
         echo "Offline inference: $dir $kind"
@@ -28,6 +32,7 @@ for dir in base trial; do
     done
 done
 cd "$root"
+diff -u base/linked-libraries.txt trial/linked-libraries.txt
 # Transport bytes can contain alignment padding. Verify every field after
 # decoding the other build's bytes and report byte-level deltas separately.
 for pair in "base trial" "trial base"; do

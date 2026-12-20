@@ -33,14 +33,19 @@ for dir in base trial; do
             python3 "$root/trial/build-study/change.py"
         fi
         python3 "$root/trial/build-study/timed.py" "$kind" \
-            colcon build --packages-up-to s10_sdk_deploy --cmake-args "-DBUILD_PLATFORM=$ARCH" -DS10_OVERLAP=ON -DS10_COMPACT_ENDPOINTS=ON -DS10_BATCH_GENERATED=ON -DS10_PARALLEL_IDL=ON
+            colcon build --packages-up-to s10_sdk_deploy --cmake-args "-DBUILD_PLATFORM=$ARCH" -DS10_OVERLAP=ON -DS10_COMPACT_ENDPOINTS=ON -DS10_BATCH_GENERATED=ON -DS10_PARALLEL_IDL=ON -DS10_STAGE_LINK=ON
         test -x install/s10_sdk_deploy/lib/s10_sdk_deploy/rl_deploy
         # Retain only the tiny runner sources and gain object needed to check
         # both versions after timing. Never pre-build a trial input.
         cp -R src/S10_sdk_deploy/run_policy "$kind.policy"
         if [ "$dir" = trial ]; then
-            cp build/s10_sdk_deploy/CMakeFiles/rl_deploy.dir/run_policy/s10_gains.cpp.o "$kind.gains.o"
+            mapfile -t gains < <(find build -name s10_gains.cpp.o -type f)
+            test "${#gains[@]}" -eq 1
+            cp "${gains[0]}" "$kind.gains.o"
+            cmp build/drdds/s10-stage/rl_deploy install/s10_sdk_deploy/lib/s10_sdk_deploy/rl_deploy
+            echo 'Matched installed executable to the shared build'
         fi
+        find install/s10_sdk_deploy -type f -printf '%P\n' | LC_ALL=C sort > "$kind.app-files.txt"
         find install/drdds -type f -printf '%P\n' | LC_ALL=C sort > "$kind.files.txt"
         echo "Installed files: $(wc -l < "$kind.files.txt")"
         grep -h -E 'Building (C|CXX)|Linking |Generating |Built target' log/latest_build/{drdds,s10_sdk_deploy}/stdout.log | tail -28 || true
@@ -56,6 +61,8 @@ for dir in base trial; do
     done
 done
 cd "$root"
+diff -u base/full.app-files.txt trial/full.app-files.txt
+diff -u base/edit.app-files.txt trial/edit.app-files.txt
 diff -u base/full.files.txt trial/full.files.txt
 diff -u base/edit.files.txt trial/edit.files.txt
 python3 - <<'PY'

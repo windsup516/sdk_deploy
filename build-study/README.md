@@ -79,3 +79,14 @@ unchanged. The C compiler includes all the original description files in
 one translation unit with private names separated by short-lived macros.
 The installed files and exported C functions are checked after timing.
 The ROS installation and generated source files are never edited.
+
+## Optional early link
+
+With the complete native workspace use all four options above plus
+`-DS10_STAGE_LINK=ON`. Link the application in the same build tree as
+the local ROSIDL targets. Keep the package index and program installation
+in s10_sdk_deploy. The final colcon step does not select a second compiler
+or repeat the lookup of the C++ graph. Run both packages together on each
+edit. The comparison checks both install manifests, the measured binary
+against its installed copy, and the libraries resolved after sourcing
+each workspace, including the local ONNX Runtime and drdds paths.
