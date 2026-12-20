@@ -1,4 +1,5 @@
 """Cross-check installed development files and global C entry points."""
+from difflib import unified_diff
 from pathlib import Path
 import subprocess
 
@@ -48,4 +49,11 @@ if not original or original.keys() != candidate.keys():
 changed = [str(path) for path in original if original[path] != candidate[path]]
 print('Generated sources and descriptions:', len(original), 'content deltas:', len(changed))
 if changed:
+    for path in sorted(set(original) & set(candidate)):
+        if original[path] != candidate[path]:
+            print('First generated source difference', path)
+            print(''.join(unified_diff(original[path].decode().splitlines(True),
+                                       candidate[path].decode().splitlines(True),
+                                       'base', 'trial', n=2))[:2000])
+            break
     raise RuntimeError(('Generated file contents', changed[:8]))

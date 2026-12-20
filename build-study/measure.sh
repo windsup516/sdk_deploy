@@ -18,6 +18,10 @@ cmake --version
 c++ --version
 echo "ROS $ROS_DISTRO"
 command -v colcon
+# Jazzy C support/description templates iterate a set of header names.
+# Give both trees the same order. Keep the byte-for-byte source check.
+export PYTHONHASHSEED=719
+echo "Common generator PYTHONHASHSEED=$PYTHONHASHSEED"
 export CCACHE_DISABLE=1 CMAKE_BUILD_PARALLEL_LEVEL=4 MAKEFLAGS=-j4
 export COLCON_LOG_LEVEL=info
 case "$(uname -m)" in

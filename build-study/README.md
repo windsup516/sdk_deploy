@@ -125,3 +125,9 @@ message, including conditions and embedded expressions. Other versions
 keep their stock scanner. The comparison now reads both trees of generated
 sources, including implementation files that are never installed, and
 stops on any difference.
+
+The Jazzy C `idl__type_support.c.em` and `full__description.c.em` templates
+iterate Python sets to emit includes. Use the same `PYTHONHASHSEED=719` in
+both workspaces for this comparison. The generated sources are checked
+byte for byte without sorting, filtering lines or rewriting any output.
+This environment variable is scoped to the benchmark.
