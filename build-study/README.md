@@ -90,3 +90,18 @@ or repeat the lookup of the C++ graph. Run both packages together on each
 edit. The comparison checks both install manifests, the measured binary
 against its installed copy, and the libraries resolved after sourcing
 each workspace, including the local ONNX Runtime and drdds paths.
+
+## One IDL parse for multiple generators
+
+Add `-DS10_SHARE_PARSE=ON` to the complete Jazzy command. The description
+generator already parses each IDL. It now writes the Lark token and rule
+tree as JSON to the build directory. The remaining official Jazzy
+generators reconstruct their own copies only for identical input text
+and grammar. They run their usual declaration extraction and templates.
+A missing intermediate or changed input falls back to the regular parser.
+Deleting the build directory removes every intermediate. No generator
+entry point in the ROS installation is edited.
+
+The verification includes the JSON type descriptions as well as the
+installed C/C++ headers, IDL, Python and Rust sources. Generation counts
+are printed in the comparison log alongside the target timestamps.

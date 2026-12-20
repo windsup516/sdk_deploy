@@ -16,7 +16,7 @@ def inventory(root):
     paths = [p for p in root.rglob('*') if p.is_file()]
     api = {p.relative_to(root): exported(p) for p in paths if p.suffix == '.so'}
     files = {p.relative_to(root): p.read_bytes() for p in paths
-             if p.suffix in {'.h', '.hpp', '.idl', '.msg', '.srv', '.py', '.rs'}}
+             if p.suffix in {'.h', '.hpp', '.idl', '.msg', '.srv', '.py', '.rs', '.json'}}
     return api, files
 
 

@@ -39,6 +39,14 @@ if(S10_PARALLEL_IDL)
   include(cmake/early-python.cmake)
 endif()
 
+option(S10_SHARE_PARSE "Share the IDL trees within a Jazzy drdds build" OFF)
+if(S10_SHARE_PARSE)
+  if(NOT S10_PARALLEL_IDL)
+    message(FATAL_ERROR "S10_SHARE_PARSE requires S10_PARALLEL_IDL on Jazzy")
+  endif()
+  include(cmake/parse-once.cmake)
+endif()
+
 rosidl_generate_interfaces(${PROJECT_NAME}
   ${MSG_FILES}
   ${SRV_FILES}

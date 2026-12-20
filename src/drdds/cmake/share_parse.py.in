@@ -1,0 +1,70 @@
+"""Relay a Jazzy generator, sharing only the parser's syntax tree."""
+import json
+import os
+from pathlib import Path
+import runpy
+
+from lark import Token, Tree
+from rosidl_parser import parser
+
+
+def encode(node):
+    if isinstance(node, Tree):
+        return [str(node.data), [encode(x) for x in node.children]]
+    if isinstance(node, Token):
+        return [node.type, str(node)]
+    raise TypeError(type(node))
+
+
+def decode(node):
+    label, value = node
+    if isinstance(value, list):
+        return Tree(label, [decode(x) for x in value])
+    return Token(label, value)
+
+
+def launch(program, writer):
+    output = Path(__file__).with_name("trees.json")
+    parse = parser.get_ast_from_idl_string
+    inputs = {}
+    if not writer and output.is_file():
+        with output.open(encoding="utf-8") as stream:
+            saved = json.load(stream)
+        if saved["grammar"] == parser.grammar:
+            inputs = saved["trees"]
+
+    reused = 0
+
+    def shared(text):
+        nonlocal reused
+        if text in inputs:
+            reused += 1
+            return decode(inputs[text])
+        tree = parse(text)
+        if writer:
+            inputs[text] = encode(tree)
+        return tree
+
+    # Extracting declarations, resolving fields, calculating descriptions
+    # and running each template stay in the upstream code. Source text,
+    # including comments, must match in full to reuse a tree.
+    parser.get_ast_from_idl_string = shared
+    try:
+        try:
+            runpy.run_path(program, run_name="__main__")
+        except SystemExit as result:
+            if result.code not in (None, 0):
+                raise
+    finally:
+        parser.get_ast_from_idl_string = parse
+    if writer:
+        tmp = output.with_suffix(f".{os.getpid()}.tmp")
+        with tmp.open("w", encoding="utf-8") as stream:
+            json.dump({"grammar": parser.grammar, "trees": inputs}, stream)
+        tmp.replace(output)
+    print("Jazzy IDL", Path(program).name, "shared", reused,
+          "published", len(inputs) if writer else 0, flush=True)
+
+
+if __name__ == "__main__":
+    launch(r"""@_s10_program@""", "@_s10_gen@" == "rosidl_generator_type_description")

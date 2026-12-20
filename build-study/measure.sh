@@ -33,7 +33,7 @@ for dir in base trial; do
             python3 "$root/trial/build-study/change.py"
         fi
         python3 "$root/trial/build-study/timed.py" "$kind" \
-            colcon build --packages-up-to s10_sdk_deploy --cmake-args "-DBUILD_PLATFORM=$ARCH" -DS10_OVERLAP=ON -DS10_COMPACT_ENDPOINTS=ON -DS10_BATCH_GENERATED=ON -DS10_PARALLEL_IDL=ON -DS10_STAGE_LINK=ON
+            colcon build --packages-up-to s10_sdk_deploy --cmake-args "-DBUILD_PLATFORM=$ARCH" -DS10_OVERLAP=ON -DS10_COMPACT_ENDPOINTS=ON -DS10_BATCH_GENERATED=ON -DS10_PARALLEL_IDL=ON -DS10_STAGE_LINK=ON -DS10_SHARE_PARSE=ON
         test -x install/s10_sdk_deploy/lib/s10_sdk_deploy/rl_deploy
         # Retain only the tiny runner sources and gain object needed to check
         # both versions after timing. Never pre-build a trial input.
@@ -52,7 +52,7 @@ for dir in base trial; do
         if test "$kind" = full; then
             find build/drdds -name 'unity*' -type f -not -name '*.o*' -print
             # Time stamps provide a timeline without installing a compiler wrapper.
-            grep -h 'Grouped .* generated sources' log/latest_build/drdds/stdout.log || true
+            grep -hE 'Grouped .* generated sources|Jazzy IDL |Sharing Jazzy IDL syntax trees' log/latest_build/drdds/stdout.log || true
             find build -type f \( -name '*.so' -o -name '*.o' -o -name 'Makefile' -o -name 'battery_data.hpp' -o -name '_battery_data_s.c' -o -name 'battery_data__functions.c' -o -name 'battery_data__type_support.cpp' -o -name 'BatteryData.json' -o -name 'BatteryData.idl' -o -name 'rl_deploy' \) -printf '%T+ %P\n' | sort
             find build -name flags.make -path '*s10_transport.dir*' -exec grep 'CXX_FLAGS' {} \;
             find build -name flags.make -path '*rl_deploy.dir*' -exec grep 'CXX_FLAGS' {} \;
