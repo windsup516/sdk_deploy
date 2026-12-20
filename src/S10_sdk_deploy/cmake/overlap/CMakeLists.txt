@@ -31,23 +31,7 @@ set(_dds "${_parts}/hardware.cpp" "${_parts}/dds_command.cpp")
 file(GLOB_RECURSE _sources CONFIGURE_DEPENDS "${_sdk}/state_machine/*.c*")
 list(REMOVE_ITEM _sources ${_dds} "${_parts}/gamepad.cpp")
 
-# Generate one thin source per message, with neither Eigen nor ONNX.
-# Keep each template definition independent from the state machine.
-function(s10_input package name file)
-  set(topic_type "${package}::msg::${name}")
-  set(topic_path "${package}/msg/${file}.hpp")
-  configure_file(topic.cpp.in "${file}.cpp" @ONLY)
-  set(_inputs ${_inputs} "${CMAKE_CURRENT_BINARY_DIR}/${file}.cpp" PARENT_SCOPE)
-endfunction()
-set(_inputs "")
-s10_input(drdds JointsData joints_data)
-s10_input(drdds ImuData imu_data)
-s10_input(drdds BatteryData battery_data)
-s10_input(drdds Steer steer)
-s10_input(std_msgs String string)
-include_directories("${CMAKE_CURRENT_SOURCE_DIR}")
-add_library(s10_transport OBJECT ${_inputs} ${_dds})
-target_compile_definitions(s10_transport PRIVATE S10_TOPIC_UNITS=1)
+add_library(s10_transport OBJECT ${_dds})
 # This dependency supplies the actual ROSIDL headers and their generation
 # order. Linking the type support libraries waits until the deploy step.
 target_link_libraries(s10_transport drdds__rosidl_generator_cpp)
