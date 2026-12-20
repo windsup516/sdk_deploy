@@ -19,6 +19,8 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Exercise same-second program installs with identical file lengths
+        run: python3 build-study/test-stage-install.py
       - name: Run clean and incremental builds using the same native ROS environment
         shell: bash
         run: |

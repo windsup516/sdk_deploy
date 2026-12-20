@@ -18,4 +18,22 @@ if(NOT _here STREQUAL s10_tree OR NOT BUILD_PLATFORM STREQUAL s10_platform
     OR NOT CMAKE_BUILD_TYPE STREQUAL s10_profile OR NOT EXISTS "${s10_program}")
   message(FATAL_ERROR "Expected the executable from the matching native workspace build")
 endif()
+# A small gain change can relink the program within the same second.
+# CMake's timestamp-only install test can then leave the old gains in
+# place. Keep the usual PROGRAMS rule, permissions, prefix and manifest,
+# but force this one executable to be installed even if mtimes match.
+install(CODE [[
+  if(DEFINED ENV{CMAKE_INSTALL_ALWAYS})
+    set(_s10_saved_install "$ENV{CMAKE_INSTALL_ALWAYS}")
+  endif()
+  set(ENV{CMAKE_INSTALL_ALWAYS} 1)
+]])
 install(PROGRAMS "${s10_program}" DESTINATION lib/${PROJECT_NAME})
+install(CODE [[
+  if(DEFINED _s10_saved_install)
+    set(ENV{CMAKE_INSTALL_ALWAYS} "${_s10_saved_install}")
+    unset(_s10_saved_install)
+  else()
+    unset(ENV{CMAKE_INSTALL_ALWAYS})
+  endif()
+]])
