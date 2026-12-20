@@ -41,11 +41,40 @@ rosidl_generate_interfaces(${PROJECT_NAME}
 # Python extension sources intentionally stay in separate translation units:
 # their generated internal constants can have identical names.
 if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.16)
-  foreach(_flavour IN ITEMS c cpp fastrtps_c fastrtps_cpp introspection_c introspection_cpp)
+  foreach(_flavour IN ITEMS c fastrtps_c introspection_c)
     set(_support "${PROJECT_NAME}__rosidl_typesupport_${_flavour}")
     if(TARGET "${_support}")
       set_target_properties("${_support}" PROPERTIES
         UNITY_BUILD ON UNITY_BUILD_BATCH_SIZE 24)
+    endif()
+  endforeach()
+endif()
+
+# C++ per-message support may instantiate a template for a field's type.
+# Its specialization must live in a separate translation unit. Group only
+# siblings in this message graph. Unknown messages stay independent.
+if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.18)
+  set(_leaves battery_data_value imu_data_value joint_cmd_value joint_data
+    joint_data_cmd joint_value meta_type robot_status std_msg_float32
+    std_msg_int32 std_status steer_value)
+  set(_values joints_data_cmd_value joints_data_value)
+  set(_wrappers battery_data gamepad_data imu_data joints_data joints_data_cmd steer)
+  foreach(_flavour IN ITEMS cpp fastrtps_cpp introspection_cpp)
+    set(_support "${PROJECT_NAME}__rosidl_typesupport_${_flavour}")
+    if(TARGET "${_support}")
+      set_target_properties("${_support}" PROPERTIES UNITY_BUILD ON UNITY_BUILD_MODE GROUP)
+      get_target_property(_sources "${_support}" SOURCES)
+      foreach(_file IN LISTS _sources)
+        get_filename_component(_filename "${_file}" NAME)
+        if(_filename MATCHES "^([a-z0-9_]+)__type_support[.]cpp$")
+          set(_message "${CMAKE_MATCH_1}")
+          foreach(_level IN ITEMS _leaves _values _wrappers)
+            if(_message IN_LIST ${_level})
+              set_source_files_properties("${_file}" PROPERTIES UNITY_GROUP "${_level}")
+            endif()
+          endforeach()
+        endif()
+      endforeach()
     endif()
   endforeach()
 endif()
