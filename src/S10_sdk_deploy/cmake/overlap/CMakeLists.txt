@@ -40,6 +40,11 @@ if(S10_COMPACT_ENDPOINTS)
   # This unit has no dependency on generated drdds headers.
   add_library(s10_executor OBJECT native_node.cpp)
   ament_target_dependencies(s10_executor rclcpp)
+  if(TARGET drdds__cpp AND CMAKE_GENERATOR STREQUAL "Unix Makefiles")
+    # Leave a slot for the C++ message headers. That lets Make schedule
+    # the long transport translation unit before most support libraries.
+    add_dependencies(s10_executor drdds__cpp)
+  endif()
   set(_extra_objects ";$<TARGET_OBJECTS:s10_executor>")
 endif()
 

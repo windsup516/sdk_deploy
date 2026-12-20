@@ -76,3 +76,10 @@ jobs:
             -v "$second:/work" -w /work ros:jazzy-ros-base bash trial/build-study/measure.sh
           docker run --rm --network none --cap-drop=ALL --cpus 4 \
             -v "$second:/work:ro" -w /work ros:jazzy-ros-base bash trial/build-study/installed.sh
+      - name: Rebuild gain changes with only the application selected
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm --network none --cpus 4 \
+            -v "$RUNNER_TEMP/s10:/work" -w /work/trial \
+            ros:jazzy-ros-base bash build-study/rebuild-app.sh

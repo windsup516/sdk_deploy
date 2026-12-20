@@ -60,12 +60,6 @@ if(S10_SHARE_PARSE)
     message(FATAL_ERROR "S10_SHARE_PARSE requires S10_PARALLEL_IDL on Jazzy")
   endif()
   include(cmake/parse-once.cmake)
-  option(S10_SUPPORT_BATCH "Share one Python interpreter for Jazzy type support" ON)
-  if(S10_SUPPORT_BATCH)
-    include(cmake/batch-support.cmake)
-    set(_s10_orig_extensions "${AMENT_EXTENSIONS_rosidl_generate_idl_interfaces}")
-    s10_prepare_support()
-  endif()
 endif()
 
 option(S10_OVERLAP "Build the adjacent S10 workspace in one shared job pool" OFF)
@@ -81,12 +75,6 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   ${SRV_FILES}
   DEPENDENCIES geometry_msgs std_msgs sensor_msgs
 )
-
-if(S10_SHARE_PARSE AND S10_SUPPORT_BATCH)
-  set(AMENT_EXTENSIONS_rosidl_generate_idl_interfaces "${_s10_orig_extensions}")
-  unset(_s10_orig_extensions)
-  s10_finish_support()
-endif()
 
 if(S10_PARALLEL_IDL)
   set(rosidl_generator_py_DIR "${_s10_py_dir}")

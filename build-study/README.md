@@ -6,6 +6,11 @@ Implementation and measurements assisted by OpenAI Codex.
 
 The benchmark compares the same colcon command on two clean trees, then edits the first kp and kd of each leg and rebuilds each without cleaning. It operates on disposable copies only. Timing is measured through process exit, including installation. The public CI runner is native arm64, not an S10. Runtime behavior, hardware timings and prize eligibility remain unverified.
 
+See [the current native ARM command](NATIVE.md) for the paired Jazzy
+build, including the extra dependency check for application-only rebuilds.
+The options below document the individual experiments. In the default
+paired ARM workspace they are selected as a group.
+
 ## Shared job pool experiment
 
 Run on a native, single-configuration build in a clean workspace with adjacent
@@ -25,9 +30,8 @@ link and installation. Neither generated headers nor compiled inputs are
 shipped ahead of time. The standard standalone package path remains available
 with `-DS10_OVERLAP=OFF` in a fresh build tree.
 
-Use `--packages-up-to` for every overlapped build, including edits. Building
-only the second package would skip the compiler dependency checks for the
-first stage. One workspace must use the same toolchain, platform and profile.
+Use `--packages-up-to` for every overlapped build without stage linking.
+With stage linking, a later local app edit also checks the first stage. One workspace must use the same toolchain, platform and profile.
 
 The comparison workflow also runs a separate, untimed loopback check of the
 [public low-speed controller](https://github.com/windsup516/s10-precision-gait/tree/28fa8ddd0764c96b6cb03316a9b4e83d0157d804/tests/ros).
