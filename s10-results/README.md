@@ -32,7 +32,7 @@ git -C source archive "$trial" | tar -xf - -C trial
 image=ros@sha256:72ddfbf080e5aa3f12270626523dbfd8f38a2becb494ef19d40850196bf33adb
 docker pull "$image"
 docker run --rm --network none --cpus 4 -v "$PWD/base:/work/base" -v "$PWD/trial:/work/trial" -w /work \
-  "$image" bash trial/build-study/measure.sh |& tee measure.log
+  "$image" bash trial/build-study/measure.sh 2>&1 | tee measure.log
 ```
 
 如本机已检出参测版，直接用它代替 `source`。在板端原生 Jazzy 环境，可先加载 ROS 环境，再从 `base` 和 `trial` 的共同父目录执行 `bash trial/build-study/measure.sh`。比较脚本不启动执行器。原生版须具备镜像内同等的生成器与依赖，驱动和硬件运行请由官方团队另行复核。
