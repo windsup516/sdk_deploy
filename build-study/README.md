@@ -131,3 +131,24 @@ iterate Python sets to emit includes. Use the same `PYTHONHASHSEED=719` in
 both workspaces for this comparison. The generated sources are checked
 byte for byte without sorting, filtering lines or rewriting any output.
 This environment variable is scoped to the benchmark.
+
+## Installed program test
+
+After the timing run, keep the same absolute paths in a new container.
+From the parent of the two measured trees, originally mounted at /work, run
+
+```sh
+docker run --rm --network none --cap-drop=ALL --cpus 4 \
+  -v "$PWD:/work:ro" -w /work ros:jazzy-ros-base bash trial/build-study/installed.sh
+```
+
+Never run this harness on a robot or on a connected network. The Python
+driver checks container and network isolation. It feeds synthetic joint,
+IMU and battery readings over loopback in four separate ROS domains.
+It supplies the stock keyboard inputs through a pseudo-terminal, checks the
+idle → stand → policy → damping sequence and requests shutdown. The full
+program is a verified byte-for-byte copy taken just before the edit. The
+edited program is launched from the actual install path. Both use their own
+workspace's installed message libraries. Paired traces include twelve
+consecutive steady policy frames with 16 joints and five fields per joint.
+This is an application test with fixed telemetry, not a dynamics simulation.
