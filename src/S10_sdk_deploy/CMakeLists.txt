@@ -59,7 +59,15 @@ set(CMAKE_INSTALL_RPATH
 
 file(GLOB_RECURSE STATE_MACHINE_SRC "state_machine/*.c*")
 
-add_executable(rl_deploy main.cpp ${STATE_MACHINE_SRC} run_policy/s10_gains.cpp)
+# Dispatch the independent, template-heavy transport units first.
+set(_components "${CMAKE_CURRENT_SOURCE_DIR}/state_machine/quadruped_wheel/components")
+set(_startup
+  "${_components}/hardware.cpp"
+  "${_components}/dds_command.cpp"
+  "${_components}/gamepad.cpp"
+)
+list(REMOVE_ITEM STATE_MACHINE_SRC ${_startup})
+add_executable(rl_deploy ${_startup} main.cpp ${STATE_MACHINE_SRC} run_policy/s10_gains.cpp)
 target_compile_definitions(rl_deploy PRIVATE S10_SEPARATE_GAINS=1 S10_SPLIT_COMPONENTS=1)
 # Tune the eight constants without re-parsing ROS, Eigen, or ONNX Runtime.
 if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.16)

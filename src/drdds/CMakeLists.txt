@@ -54,6 +54,18 @@ endif()
 # Its specialization must live in a separate translation unit. Group only
 # siblings in this message graph. Unknown messages stay independent.
 if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.18)
+  # Generated description files must remain isolated. Generated function
+  # bodies have message-specific names and can share a C compilation.
+  set(_cgen "${PROJECT_NAME}__rosidl_generator_c")
+  if(TARGET "${_cgen}")
+    set_target_properties("${_cgen}" PROPERTIES UNITY_BUILD ON UNITY_BUILD_MODE GROUP)
+    get_target_property(_c_files "${_cgen}" SOURCES)
+    foreach(_file IN LISTS _c_files)
+      if(_file MATCHES "__functions[.]c$")
+        set_source_files_properties("${_file}" PROPERTIES UNITY_GROUP functions)
+      endif()
+    endforeach()
+  endif()
   set(_leaves battery_data_value imu_data_value joint_cmd_value joint_data
     joint_data_cmd joint_value meta_type robot_status std_msg_float32
     std_msg_int32 std_status steer_value)

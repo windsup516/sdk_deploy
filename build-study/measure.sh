@@ -35,6 +35,12 @@ for dir in base trial; do
         python3 "$root/trial/build-study/timed.py" "$kind" \
             colcon build --packages-up-to s10_sdk_deploy --cmake-args "-DBUILD_PLATFORM=$ARCH"
         test -x install/s10_sdk_deploy/lib/s10_sdk_deploy/rl_deploy
+        # Retain only the tiny runner sources and gain object needed to check
+        # both versions after timing. Never pre-build a trial input.
+        cp -R src/S10_sdk_deploy/run_policy "$kind.policy"
+        if [ "$dir" = trial ]; then
+            cp build/s10_sdk_deploy/CMakeFiles/rl_deploy.dir/run_policy/s10_gains.cpp.o "$kind.gains.o"
+        fi
         find install/drdds -type f -printf '%P\n' | LC_ALL=C sort > "$kind.files.txt"
         echo "Installed files: $(wc -l < "$kind.files.txt")"
         grep -h -E 'Building (C|CXX)|Linking |Generating |Built target' log/latest_build/{drdds,s10_sdk_deploy}/stdout.log | tail -28 || true
@@ -55,3 +61,4 @@ for k in ("full", "edit"):
     a,b=[float(Path(path, k+".seconds").read_text()) for path in ("base","trial")]
     print(f"{k}: {a:.3f} -> {b:.3f} s, ratio {b/a:.3%}")
 PY
+bash trial/build-study/check.sh
