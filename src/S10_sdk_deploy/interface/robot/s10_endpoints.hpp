@@ -7,7 +7,7 @@
 #include <memory>
 #include <string>
 #include <utility>
-#include <rosidl_runtime_cpp/message_type_support_decl.hpp>
+#include <rosidl_typesupport_cpp/message_type_support.hpp>
 #ifndef S10_SPLIT_COMPONENTS
 #include <rclcpp/time.hpp>
 #include <rclcpp/utilities.hpp>
