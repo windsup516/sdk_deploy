@@ -17,3 +17,13 @@ the original CMake install environment immediately afterwards. Run
 `python3 build-study/test-stage-install.py` to check matching timestamps,
 permissions and manifest entries in a temporary fixture. The full comparison
 also checks the actual installed bytes before and after the gain edit.
+
+## Jazzy type support
+
+When the six expected Jazzy CMake extensions are present, the build
+collects their generator commands and runs them in a single interpreter.
+Each receives its original arguments, templates, input IDLs and output
+list. The generated files remain inputs to their own libraries. A change
+to any input can regenerate the group. Use `-DS10_SUPPORT_BATCH=OFF`
+to keep the individual commands. The comparison requires the shared
+interpreter on a clean ARM build and rejects a gain edit that reruns it.

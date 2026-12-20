@@ -62,8 +62,13 @@ for dir in "${order[@]}"; do
         cp -R src/S10_sdk_deploy/run_policy "$kind.policy"
         if [ "$dir" = trial ]; then
             if [ "$ARCH" = arm ] && [ "$kind" = full ]; then
+                grep -F 'Completed all six Jazzy type support generators' log/latest_build/drdds/stdout.log
                 grep -F 'S10 native ARM workspace selected' log/latest_build/drdds/stdout.log
                 grep -F 'Installing the S10 native ARM workspace build' log/latest_build/s10_sdk_deploy/stdout.log
+            fi
+            if [ "$kind" = edit ] && grep -Fq 'Completed all six Jazzy type support generators' log/latest_build/drdds/stdout.log; then
+                echo 'Gain edit unexpectedly regenerated type support'
+                exit 1
             fi
             mapfile -t gains < <(find build -name s10_gains.cpp.o -type f)
             test "${#gains[@]}" -eq 1

@@ -29,8 +29,10 @@ def launch(program, writer):
     if "@S10_TEMPLATE_SCAN@" == "ON":
         import em
         import s10_templates
-        streams = s10_templates.install(em)
-        stats = s10_templates.install_expressions(em)
+        if not hasattr(s10_templates, 'active'):
+            s10_templates.active = (s10_templates.install(em),
+                                    s10_templates.install_expressions(em))
+        streams, stats = s10_templates.active
     output = Path(__file__).with_name("trees.json")
     parse = parser.get_ast_from_idl_string
     inputs = {}
