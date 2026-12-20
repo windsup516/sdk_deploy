@@ -31,6 +31,18 @@ set(_dds "${_parts}/hardware.cpp" "${_parts}/dds_command.cpp")
 file(GLOB_RECURSE _sources CONFIGURE_DEPENDS "${_sdk}/state_machine/*.c*")
 list(REMOVE_ITEM _sources ${_dds} "${_parts}/gamepad.cpp")
 
+option(S10_COMPACT_ENDPOINTS "Use one typed, inter-process executor adapter on Jazzy" OFF)
+if(S10_COMPACT_ENDPOINTS)
+  if(NOT "$ENV{ROS_DISTRO}" STREQUAL "jazzy")
+    message(FATAL_ERROR "S10_COMPACT_ENDPOINTS is specific to ROS 2 Jazzy")
+  endif()
+  add_compile_definitions(S10_COMPACT_ENDPOINTS=1)
+  # This unit has no dependency on generated drdds headers.
+  add_library(s10_executor OBJECT native_node.cpp)
+  ament_target_dependencies(s10_executor rclcpp)
+  set(_extra_objects ";$<TARGET_OBJECTS:s10_executor>")
+endif()
+
 add_library(s10_transport OBJECT ${_dds})
 # This dependency supplies the actual ROSIDL headers and their generation
 # order. Linking the type support libraries waits until the deploy step.
@@ -48,6 +60,6 @@ file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/inputs.cmake" CONTENT
 "set(s10_tree [==[${_sdk}]==])
 set(s10_platform [==[${BUILD_PLATFORM}]==])
 set(s10_profile [==[${CMAKE_BUILD_TYPE}]==])
-set(s10_prebuilt_objects [==[$<TARGET_OBJECTS:s10_transport>;$<TARGET_OBJECTS:s10_compute>]==])
+set(s10_prebuilt_objects [==[$<TARGET_OBJECTS:s10_transport>;$<TARGET_OBJECTS:s10_compute>${_extra_objects}]==])
 set(s10_interface [==[$<TARGET_FILE:interface>]==])
 ")

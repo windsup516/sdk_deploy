@@ -46,3 +46,10 @@ jobs:
           python3 -B "$src/project/tests/ros/check_test.py"
           docker run --rm --network none --cpus 4 -v "$src:/fixture:ro" \
             ros:jazzy-ros-base bash /fixture/project/tests/ros/run.sh /fixture/sdk
+      - name: Check the measured Jazzy executor and five subscriptions on a second isolated loopback
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm --network none --cpus 4 \
+            -v "$RUNNER_TEMP/gait:/fixture:ro" -v "$RUNNER_TEMP/s10/trial:/trial:ro" \
+            ros:jazzy-ros-base bash /trial/build-study/compact-loopback.sh

@@ -34,3 +34,26 @@ The comparison workflow also runs a separate, untimed loopback check of the
 That check uses a fresh copy of upstream aebe93a and its original ROS interfaces.
 It does not use either benchmark workspace. Results for that fixture cannot
 establish that the new compilation layout passed a live transport test.
+
+## Shared Jazzy receiver
+
+On ROS 2 Jazzy, a second opt-in build uses
+`-DS10_OVERLAP=ON -DS10_COMPACT_ENDPOINTS=ON`. Both switches are off by
+default. Build the entire workspace, including drdds. Each of the five
+subscriptions still allocates its own generated C++ type, supplies its type
+support handle and invokes its original callback. The one shared receiver
+accepts native ROS messages directly from the executor. The sender passes
+each generated JointsDataCmd to rcl_publish. The adapter keeps the S10
+node's depth of 10, event callbacks and default callback group. It assumes
+the SDK's normal inter-process node configuration. A node explicitly set
+to intra-process delivery needs the ordinary typed build.
+
+The additional verification step compiles the same external loopback
+fixture against the candidate interface headers and links the exact
+executor object from the measured workspace. Dependency and linker
+checks guard against a fallback to the stock implementation. This step
+uses a new isolated ROS domain with the network disabled and no host
+devices. The fixture's controller is the separate opt-in gait project.
+The main performance experiment still runs inference checks against
+both stock and modified gains without that overlay. These tests do not
+measure real-time scheduling or behavior on a physical robot.
