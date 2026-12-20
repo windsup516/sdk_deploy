@@ -115,3 +115,13 @@ files, NumPy or a specific version still call CMake's own finder. Ordinary
 absolute dependency filenames use CMake's built-in path normalization.
 The opt-in configuration profiler uses a separate directory after all
 measurements and functional comparisons.
+
+## Template tokenization
+
+`-DS10_TEMPLATE_SCAN=ON` with shared IDL parsing lets each Jazzy generator
+scan an identical complete EmPy 3.3.4 string once per process. It keeps
+template tokens in memory. The interpreter still runs all tokens per
+message, including conditions and embedded expressions. Other versions
+keep their stock scanner. The comparison now reads both trees of generated
+sources, including implementation files that are never installed, and
+stops on any difference.

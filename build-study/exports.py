@@ -32,3 +32,20 @@ print('Global C functions:', sum(map(len, a.values())), 'in', len(a), 'libraries
 print('Development files:', len(u), 'content deltas:', len(deltas), deltas[:6])
 if deltas:
     raise RuntimeError('Review differences in installed interface content')
+
+
+def generated(tree):
+    build = Path(tree, 'build/drdds')
+    extensions = {'.cpp', '.c', '.h', '.hpp', '.py', '.rs', '.json'}
+    return {p.relative_to(build): p.read_bytes()
+            for folder in build.glob('rosidl_*/drdds')
+            for p in folder.rglob('*') if p.is_file() and p.suffix in extensions}
+
+
+original, candidate = generated('base'), generated('trial')
+if not original or original.keys() != candidate.keys():
+    raise RuntimeError(('Generated file set', sorted(original.keys() ^ candidate.keys())[:8]))
+changed = [str(path) for path in original if original[path] != candidate[path]]
+print('Generated sources and descriptions:', len(original), 'content deltas:', len(changed))
+if changed:
+    raise RuntimeError(('Generated file contents', changed[:8]))
