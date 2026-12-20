@@ -39,6 +39,7 @@ for dir in base trial; do
         echo "Installed files: $(wc -l < "$kind.files.txt")"
         grep -h -E 'Building (C|CXX)|Linking |Generating |Built target' log/latest_build/{drdds,s10_sdk_deploy}/stdout.log | tail -28 || true
         if test "$kind" = full; then
+            find build/drdds -name 'unity*' -type f -not -name '*.o*' -print
             find build -type f -name '*.o' -printf '%T+ %P\n' | sort | tail -12
             find build -name flags.make -path '*rl_deploy.dir*' -exec grep 'CXX_FLAGS' {} \;
             find build/drdds -name 'flags.make' | sort | head -24

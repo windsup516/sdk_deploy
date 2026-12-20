@@ -37,6 +37,19 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   DEPENDENCIES geometry_msgs std_msgs sensor_msgs
 )
 
+# Batch only the per-message typesupport files. The C description and
+# Python extension sources intentionally stay in separate translation units:
+# their generated internal constants can have identical names.
+if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.16)
+  foreach(_flavour IN ITEMS c cpp fastrtps_c fastrtps_cpp introspection_c introspection_cpp)
+    set(_support "${PROJECT_NAME}__rosidl_typesupport_${_flavour}")
+    if(TARGET "${_support}")
+      set_target_properties("${_support}" PROPERTIES
+        UNITY_BUILD ON UNITY_BUILD_BATCH_SIZE 24)
+    endif()
+  endforeach()
+endif()
+
 ament_export_dependencies(rosidl_default_runtime)
 ament_package()
 
