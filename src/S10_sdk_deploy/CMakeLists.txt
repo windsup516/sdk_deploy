@@ -43,8 +43,28 @@ include_directories(
   ${THIRD_PARTY}/onnxruntime/${BUILD_PLATFORM}/include
 )
 
-# 子目录
-add_subdirectory(interface)
+option(S10_OVERLAP "Use objects built during the workspace drdds step" OFF)
+if(S10_OVERLAP)
+  set(_manifest "${CMAKE_BINARY_DIR}/../drdds/s10-stage/inputs.cmake")
+  if(NOT EXISTS "${_manifest}")
+    message(FATAL_ERROR "Run colcon build --packages-up-to s10_sdk_deploy with S10_OVERLAP=ON")
+  endif()
+  include("${_manifest}")
+  get_filename_component(_here "${CMAKE_CURRENT_SOURCE_DIR}" REALPATH)
+  if(NOT _here STREQUAL s10_tree OR NOT BUILD_PLATFORM STREQUAL s10_platform
+      OR NOT CMAKE_BUILD_TYPE STREQUAL s10_profile)
+    message(FATAL_ERROR "The drdds and S10 application builds must have the same source and options")
+  endif()
+  foreach(_input IN LISTS s10_prebuilt_objects s10_interface)
+    if(NOT EXISTS "${_input}")
+      message(FATAL_ERROR "Missing ${_input}. Build the complete workspace first.")
+    endif()
+  endforeach()
+  add_library(interface STATIC IMPORTED)
+  set_target_properties(interface PROPERTIES IMPORTED_LOCATION "${s10_interface}")
+else()
+  add_subdirectory(interface)
+endif()
 
 # 运行时路径设置
 set(CMAKE_EXE_LINKER_FLAGS "-Wl,--disable-new-dtags")
@@ -57,17 +77,22 @@ set(CMAKE_INSTALL_RPATH
   ../lib/onnxruntime/
 )
 
-file(GLOB_RECURSE STATE_MACHINE_SRC "state_machine/*.c*")
+if(S10_OVERLAP)
+  set_source_files_properties(${s10_prebuilt_objects} PROPERTIES EXTERNAL_OBJECT TRUE)
+  add_executable(rl_deploy ${s10_prebuilt_objects} run_policy/s10_gains.cpp)
+else()
+  file(GLOB_RECURSE STATE_MACHINE_SRC "state_machine/*.c*")
 
-# Dispatch the independent, template-heavy transport units first.
-set(_components "${CMAKE_CURRENT_SOURCE_DIR}/state_machine/quadruped_wheel/components")
-set(_startup
-  "${_components}/hardware.cpp"
-  "${_components}/dds_command.cpp"
-  "${_components}/gamepad.cpp"
-)
-list(REMOVE_ITEM STATE_MACHINE_SRC ${_startup})
-add_executable(rl_deploy ${_startup} main.cpp ${STATE_MACHINE_SRC} run_policy/s10_gains.cpp)
+  # Dispatch the independent, template-heavy transport units first.
+  set(_components "${CMAKE_CURRENT_SOURCE_DIR}/state_machine/quadruped_wheel/components")
+  set(_startup
+    "${_components}/hardware.cpp"
+    "${_components}/dds_command.cpp"
+    "${_components}/gamepad.cpp"
+  )
+  list(REMOVE_ITEM STATE_MACHINE_SRC ${_startup})
+  add_executable(rl_deploy ${_startup} main.cpp ${STATE_MACHINE_SRC} run_policy/s10_gains.cpp)
+endif()
 target_compile_definitions(rl_deploy PRIVATE S10_SEPARATE_GAINS=1 S10_SPLIT_COMPONENTS=1)
 # Tune the eight constants without re-parsing ROS, Eigen, or ONNX Runtime.
 if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.16)

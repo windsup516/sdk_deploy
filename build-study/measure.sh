@@ -33,7 +33,7 @@ for dir in base trial; do
             python3 "$root/trial/build-study/change.py"
         fi
         python3 "$root/trial/build-study/timed.py" "$kind" \
-            colcon build --packages-up-to s10_sdk_deploy --cmake-args "-DBUILD_PLATFORM=$ARCH"
+            colcon build --packages-up-to s10_sdk_deploy --cmake-args "-DBUILD_PLATFORM=$ARCH" -DS10_OVERLAP=ON
         test -x install/s10_sdk_deploy/lib/s10_sdk_deploy/rl_deploy
         # Retain only the tiny runner sources and gain object needed to check
         # both versions after timing. Never pre-build a trial input.
@@ -47,6 +47,8 @@ for dir in base trial; do
         if test "$kind" = full; then
             find build/drdds -name 'unity*' -type f -not -name '*.o*' -print
             find build -type f -name '*.o' -printf '%T+ %P\n' | sort | tail -12
+            find build -name '*.o' -path '*s10-stage*' -printf '%T+ %P\n' | sort
+            find build -name flags.make -path '*s10_transport.dir*' -exec grep 'CXX_FLAGS' {} \;
             find build -name flags.make -path '*rl_deploy.dir*' -exec grep 'CXX_FLAGS' {} \;
             find build/drdds -name 'flags.make' | sort | head -24
         fi

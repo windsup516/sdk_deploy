@@ -91,6 +91,12 @@ if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.18)
   endforeach()
 endif()
 
+option(S10_OVERLAP "Build the adjacent S10 workspace in one shared job pool" OFF)
+if(S10_OVERLAP)
+  set(BUILD_PLATFORM "x86" CACHE STRING "Target platform (x86 or arm)")
+  add_subdirectory("../S10_sdk_deploy/cmake/overlap" s10-stage)
+endif()
+
 ament_export_dependencies(rosidl_default_runtime)
 ament_package()
 
