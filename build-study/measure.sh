@@ -50,6 +50,9 @@ for dir in base trial; do
         echo "Installed files: $(wc -l < "$kind.files.txt")"
         grep -h -E 'Building (C|CXX)|Linking |Generating |Built target' log/latest_build/{drdds,s10_sdk_deploy}/stdout.log | tail -28 || true
         if test "$kind" = full; then
+            if [ "$dir" = trial ]; then
+                grep -E 'Building C|Generating |Linking C|Configuring done|Generating done' log/latest_build/drdds/streams.log | cut -c1-190 || true
+            fi
             find build/drdds -name 'unity*' -type f -not -name '*.o*' -print
             # Time stamps provide a timeline without installing a compiler wrapper.
             grep -hE 'Grouped .* generated sources|Jazzy IDL |Sharing Jazzy IDL syntax trees' log/latest_build/drdds/stdout.log || true
@@ -72,3 +75,6 @@ for k in ("full", "edit"):
     print(f"{k}: {a:.3f} -> {b:.3f} s, ratio {b/a:.3%}")
 PY
 bash trial/build-study/check.sh
+if [ "${S10_PROFILE_CONFIG:-0}" = 1 ]; then
+    bash trial/build-study/profile.sh
+fi

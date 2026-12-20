@@ -47,6 +47,14 @@ if(S10_SHARE_PARSE)
   include(cmake/parse-once.cmake)
 endif()
 
+option(S10_OVERLAP "Build the adjacent S10 workspace in one shared job pool" OFF)
+# Make can otherwise start every small generator before visiting the
+# nested application. Submit the long independent units and the headers
+# needed by transport first, without serializing any of the support libs.
+if(S10_OVERLAP)
+  add_custom_target(s10_workspace_front ALL)
+endif()
+
 rosidl_generate_interfaces(${PROJECT_NAME}
   ${MSG_FILES}
   ${SRV_FILES}
@@ -121,10 +129,10 @@ if(S10_BATCH_GENERATED)
   include(cmake/ordered-support.cmake)
 endif()
 
-option(S10_OVERLAP "Build the adjacent S10 workspace in one shared job pool" OFF)
 if(S10_OVERLAP)
   set(BUILD_PLATFORM "x86" CACHE STRING "Target platform (x86 or arm)")
   add_subdirectory("../S10_sdk_deploy/cmake/overlap" s10-stage)
+  add_dependencies(s10_workspace_front s10_compute s10_transport)
 endif()
 
 ament_export_dependencies(rosidl_default_runtime)

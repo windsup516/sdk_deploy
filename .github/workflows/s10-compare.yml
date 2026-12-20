@@ -29,7 +29,7 @@ jobs:
           git archive HEAD | tar -xf - -C "$RUNNER_TEMP/s10/trial"
           docker pull ros:jazzy-ros-base
           docker image inspect ros:jazzy-ros-base --format '{{.Architecture}} {{.RepoDigests}}'
-          docker run --rm --network none --cpus 4 -v "$RUNNER_TEMP/s10:/work" -w /work \
+          docker run --rm --network none --cpus 4 -e S10_PROFILE_CONFIG=1 -v "$RUNNER_TEMP/s10:/work" -w /work \
             ros:jazzy-ros-base bash trial/build-study/measure.sh
       - name: Check the published low-speed SDK overlay on isolated loopback
         if: always() && !cancelled()
