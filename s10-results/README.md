@@ -1,6 +1,8 @@
 # 山猫 S10 SDK 构建对照与板端复测申请
 
-对应[云深处开源悬赏 2](https://developer.deeprobotics.cn/community/t/337)。本报告记录一轮完整通过构建与功能检查的原生 ARM64 容器对照。S10 同机验收及长期运行待官方协测。实现、测量与文档使用 OpenAI Codex 辅助。
+对应[云深处开源悬赏 2](https://developer.deeprobotics.cn/community/t/337)。本报告保留首版与复测实测值。当前申请版本为 [480dc8a](https://github.com/windsup516/sdk_deploy/tree/480dc8af83f1ebf69890a0d5fb6541739a735fc5)，见下文的同机交替顺序复测。S10 同机验收及长期运行待官方协测。实现、测量与文档使用 OpenAI Codex 辅助。
+
+## 首版 c0bcb4a
 
 | 场景 | 原版 | 优化版 | 耗时比 | 本次对应上限 |
 | --- | ---: | ---: | ---: | ---: |
@@ -72,6 +74,46 @@ docker run --rm --network none --cpus 4 --cap-drop=ALL \
 ```
 
 两个全量程序副本及两个改参安装程序均完成待机、起立、策略、阻尼和退出。四组分别使用独立的 ROS 域、伪终端键盘和合成关节、IMU、电池数据。每组记录 150 帧增益渐变和 12 帧稳定期输出。改参前后各对比 12 × 16 × 5 = 960 个字段，最大绝对差均为 0。四个第一轴增益实测从 80/2 变为 81/2.25。未连接机器人，未检查行走表现。
+
+## 同机交替顺序复测，申请以 480dc8a 为更新版
+
+[固定版本 480dc8a](https://github.com/windsup516/sdk_deploy/tree/480dc8af83f1ebf69890a0d5fb6541739a735fc5) · [两种顺序的完整运行](https://github.com/windsup516/sdk_deploy/actions/runs/50606299248) · [计时、改参及安装程序输出](50606299248.txt) · [改动对照](https://github.com/windsup516/sdk_deploy/compare/c0bcb4a256bc608a43154bc9487a3bc41d2dcf36...480dc8af83f1ebf69890a0d5fb6541739a735fc5)
+
+首版第二轮全量比例超过 20%。更新版让 EmPy 3.3.4 在同一进程中复用模板表达式和语句的编译结果，每次仍按当前消息重新求值。复用仅在本次生成进程存活时有效。应用、消息定义、策略和编译优化等级沿用首版。[单独一轮 fabcfb3](https://github.com/windsup516/sdk_deploy/actions/runs/50605493518) 和更新版的 `src` 完全相同，见[该轮输出](50605493518.txt)。
+
+| 运行与顺序 | 全量原版 → 优化版 | 占比 | 改参原版 → 优化版 | 占比 |
+| --- | ---: | ---: | ---: | ---: |
+| fabcfb3，原版先 | 55.210 → 10.852 s | 19.655% | 36.488 → 0.900 s | 2.467% |
+| 480dc8a，原版先 | 54.903 → 10.855 s | 19.771% | 35.809 → 0.903 s | 2.521% |
+| 480dc8a，优化版先 | 54.007 → 10.466 s | 19.378% | 35.021 → 0.888 s | 2.535% |
+
+表中每行分别计时，百分比按未舍入数据计算。后两行使用同一台 ARM64 运行器、同一镜像和相同容器内路径，每次重新导出源码并使用空工作区。第二对在第一对构建和回环之后，主机页缓存沿用。全量最小余量约 0.126 秒，结果仍可能受板端 CPU、存储和调度影响。
+
+三对结果均逐一核对 545 份生成源码及描述、371 份安装开发文件、907 个导出 C 函数名、578 项安装清单和 29 份双向解码样本。每对均有 3 份原始字节存在差异，解码字段相同。每对四组各完成 224 次 ONNX 推理。每对的四个安装程序都通过完整状态机检查，改参前后各比较 960 个稳态输出，最大绝对差均为 0。独立的两组各 1,274 次推理的低速控制回环每次工作流执行一次。实机结果仍待云深处团队确认。
+
+### 重跑两种顺序
+
+在含上文 `source` 仓库的目录，按以下命令使用独立目录。安装程序测试只在断网、无设备映射的容器内运行。保留每个目录的日志和增量构建产物。
+
+```bash
+set -euo pipefail
+base=aebe93a7db39ecfec01af40ba269b8456b733d94
+trial=480dc8af83f1ebf69890a0d5fb6541739a735fc5
+image=ros@sha256:72ddfbf080e5aa3f12270626523dbfd8f38a2becb494ef19d40850196bf33adb
+docker pull "$image"
+for order in base-first trial-first; do
+  mkdir "$order"
+  mkdir "$order/base" "$order/trial"
+  git -C source archive "$base" | tar -xf - -C "$order/base"
+  git -C source archive "$trial" | tar -xf - -C "$order/trial"
+  docker run --rm --network none --cpus 4 -e S10_ORDER="$order" \
+    -v "$PWD/$order:/work" -w /work "$image" bash trial/build-study/measure.sh 2>&1 | tee "$order/measure.log"
+  docker run --rm --network none --cpus 4 --cap-drop=ALL \
+    -v "$PWD/$order:/work:ro" -w /work "$image" bash trial/build-study/installed.sh 2>&1 | tee "$order/installed.log"
+done
+```
+
+首次计时容器另设 `S10_PROFILE_CONFIG=1`，用于计时后输出配置诊断。工作流还在两对之间单独跑了低速控制回环。详见[本次工作流](https://github.com/windsup516/sdk_deploy/blob/480dc8af83f1ebf69890a0d5fb6541739a735fc5/.github/workflows/s10-compare.yml)。
 
 ## 待官方核对
 
