@@ -101,6 +101,9 @@ for k in ("full", "edit"):
     print(f"{k}: {a:.3f} -> {b:.3f} s, ratio {b/a:.3%}")
 PY
 bash trial/build-study/check.sh
+if [ "$ARCH" = arm ]; then
+    python3 trial/build-study/check_parts.py trial/build/drdds/s10-stage
+fi
 if [ "${S10_PROFILE_CONFIG:-0}" = 1 ]; then
     bash trial/build-study/profile.sh
 fi
