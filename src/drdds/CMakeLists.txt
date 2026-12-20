@@ -31,15 +31,28 @@ list(TRANSFORM MSG_FILES PREPEND "msg/")
 file(GLOB_RECURSE SRV_FILES RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}/srv" "srv/*.srv")
 list(TRANSFORM SRV_FILES PREPEND "srv/")
 
+option(S10_PARALLEL_IDL "Schedule the Jazzy Python generator as soon as the IDLs are available" OFF)
+if(S10_PARALLEL_IDL)
+  if(NOT "$ENV{ROS_DISTRO}" STREQUAL "jazzy" OR NOT S10_BATCH_GENERATED)
+    message(FATAL_ERROR "Use S10_PARALLEL_IDL with S10_BATCH_GENERATED on Jazzy")
+  endif()
+  include(cmake/early-python.cmake)
+endif()
+
 rosidl_generate_interfaces(${PROJECT_NAME}
   ${MSG_FILES}
   ${SRV_FILES}
   DEPENDENCIES geometry_msgs std_msgs sensor_msgs
 )
 
-# Batch only the per-message typesupport files. The C description and
-# Python extension sources intentionally stay in separate translation units:
-# their generated internal constants can have identical names.
+if(S10_PARALLEL_IDL)
+  set(rosidl_generator_py_DIR "${_s10_py_dir}")
+  unset(_s10_py_dir)
+  include(cmake/description-units.cmake)
+endif()
+
+# Batch type support libraries independently of the optional Jazzy
+# description wrapper and Python generator changes.
 if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.16)
   foreach(_flavour IN ITEMS c fastrtps_c introspection_c)
     set(_support "${PROJECT_NAME}__rosidl_typesupport_${_flavour}")
@@ -54,8 +67,7 @@ endif()
 # Its specialization must live in a separate translation unit. Group only
 # siblings in this message graph. Unknown messages stay independent.
 if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.18)
-  # Generated description files must remain isolated. Generated function
-  # bodies have message-specific names and can share a C compilation.
+  # Generated function bodies have unique message-specific names.
   set(_cgen "${PROJECT_NAME}__rosidl_generator_c")
   if(TARGET "${_cgen}")
     set_target_properties("${_cgen}" PROPERTIES UNITY_BUILD ON UNITY_BUILD_MODE GROUP)
@@ -63,6 +75,8 @@ if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.18)
     foreach(_file IN LISTS _c_files)
       if(_file MATCHES "__functions[.]c$")
         set_source_files_properties("${_file}" PROPERTIES UNITY_GROUP functions)
+      elseif(S10_PARALLEL_IDL AND _file MATCHES "__type_support[.]c$")
+        set_source_files_properties("${_file}" PROPERTIES UNITY_GROUP handles)
       endif()
     endforeach()
   endif()

@@ -49,4 +49,5 @@ for f in sorted(Path("base.cdr").glob("*.cdr")):
 PYDELTA
 for kind in full edit; do cmp "base/$kind.trace" "trial/$kind.trace"; done
 if cmp -s trial/full.trace trial/edit.trace; then exit 1; fi
+python3 "$root/trial/build-study/exports.py"
 echo "PASS: decoded ROS fields and corresponding ONNX outputs (full and edit) agree."

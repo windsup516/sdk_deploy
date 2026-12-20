@@ -68,3 +68,14 @@ before it is used. The 21 Python converters share one C unit. The C type
 descriptions and the three separate Python module entry points keep
 their original linkage. The same Make pool builds the combined gamepad
 sources and the two transport sources. No generated code is checked in.
+
+## Earlier Python generation and C description compilation
+
+The Jazzy workflow additionally passes `-DS10_PARALLEL_IDL=ON`. The build
+tree uses the installed Python generator with its input, template and
+type description dependencies. Its output can be prepared before the
+unrelated C++ libraries finish linking. The Python module link edges are
+unchanged. The C compiler includes all the original description files in
+one translation unit with private names separated by short-lived macros.
+The installed files and exported C functions are checked after timing.
+The ROS installation and generated source files are never edited.
