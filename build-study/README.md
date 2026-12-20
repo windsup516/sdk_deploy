@@ -105,3 +105,13 @@ entry point in the ROS installation is edited.
 The verification includes the JSON type descriptions as well as the
 installed C/C++ headers, IDL, Python and Rust sources. Generation counts
 are printed in the comparison log alongside the target timestamps.
+
+## Native configuration
+
+Pass `-DS10_NATIVE_CONFIG=ON` on native Jazzy Linux with CMake 3.20 or
+newer. The unversioned interpreter-only lookup reuses the existing Python
+target if it matches the resolved executable. Requests for Python development
+files, NumPy or a specific version still call CMake's own finder. Ordinary
+absolute dependency filenames use CMake's built-in path normalization.
+The opt-in configuration profiler uses a separate directory after all
+measurements and functional comparisons.

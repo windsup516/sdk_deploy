@@ -33,7 +33,7 @@ for dir in base trial; do
             python3 "$root/trial/build-study/change.py"
         fi
         python3 "$root/trial/build-study/timed.py" "$kind" \
-            colcon build --packages-up-to s10_sdk_deploy --cmake-args "-DBUILD_PLATFORM=$ARCH" -DS10_OVERLAP=ON -DS10_COMPACT_ENDPOINTS=ON -DS10_BATCH_GENERATED=ON -DS10_PARALLEL_IDL=ON -DS10_STAGE_LINK=ON -DS10_SHARE_PARSE=ON
+            colcon build --packages-up-to s10_sdk_deploy --cmake-args "-DBUILD_PLATFORM=$ARCH" -DS10_OVERLAP=ON -DS10_COMPACT_ENDPOINTS=ON -DS10_BATCH_GENERATED=ON -DS10_PARALLEL_IDL=ON -DS10_STAGE_LINK=ON -DS10_SHARE_PARSE=ON -DS10_NATIVE_CONFIG=ON
         test -x install/s10_sdk_deploy/lib/s10_sdk_deploy/rl_deploy
         # Retain only the tiny runner sources and gain object needed to check
         # both versions after timing. Never pre-build a trial input.
