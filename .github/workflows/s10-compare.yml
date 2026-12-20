@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -60,3 +60,17 @@ jobs:
           docker run --rm --network none --cap-drop=ALL --cpus 4 \
             -v "$RUNNER_TEMP/s10:/work:ro" -w /work \
             ros:jazzy-ros-base bash trial/build-study/installed.sh
+      - name: Recheck in the opposite order on new source trees and the same runner
+        if: contains(github.event.head_commit.message, '[order-check]')
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Alternating the order on the same host"
+          second="$RUNNER_TEMP/s10-reversed"
+          mkdir -p "$second"/{base,trial}
+          git archive aebe93a7db39ecfec01af40ba269b8456b733d94 | tar -xf - -C "$second/base"
+          git archive HEAD | tar -xf - -C "$second/trial"
+          docker run --rm --network none --cpus 4 -e S10_ORDER=trial-first \
+            -v "$second:/work" -w /work ros:jazzy-ros-base bash trial/build-study/measure.sh
+          docker run --rm --network none --cap-drop=ALL --cpus 4 \
+            -v "$second:/work:ro" -w /work ros:jazzy-ros-base bash trial/build-study/installed.sh

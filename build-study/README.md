@@ -156,3 +156,14 @@ edited program is launched from the actual install path. Both use their own
 workspace's installed message libraries. Paired traces include twelve
 consecutive steady policy frames with 16 joints and five fields per joint.
 This is an application test with fixed telemetry, not a dynamics simulation.
+
+## Checking order effects
+
+Pass `-e S10_ORDER=trial-first` to the timing container to build the
+candidate and its edit before the baseline. A commit containing
+`[order-check]` in its message requests both orders for the public
+comparison. The second pair uses the same runner, image, four jobs and
+absolute paths, in a new container with two new clean workspaces. Both
+sets include configuration through installation and both run the full
+application test. The separate gait overlay runs once. These tests control
+for order without purging the host page cache.

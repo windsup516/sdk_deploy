@@ -29,7 +29,13 @@ case "$(uname -m)" in
     x86_64) export ARCH=x86;;
     *) exit 2;;
 esac
-for dir in base trial; do
+case "${S10_ORDER:-base-first}" in
+    base-first) order=(base trial) ;;
+    trial-first) order=(trial base) ;;
+    *) echo "S10_ORDER must be base-first or trial-first"; exit 2 ;;
+esac
+echo "Workspace order: ${order[*]}"
+for dir in "${order[@]}"; do
     cd "$root/$dir"
     for kind in full edit; do
         echo "=== $dir $kind ==="
