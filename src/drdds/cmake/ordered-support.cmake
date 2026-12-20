@@ -1,0 +1,46 @@
+# A generated parent can instantiate a template for its child. Emit the
+# specialization first, including for the nested joint value wrappers.
+# Retain all the original inputs so generator rules, includes and install
+# dependencies stay on the targets added by rosidl_generate_interfaces.
+function(s10_group_support target)
+  if(NOT TARGET "${target}")
+    return()
+  endif()
+  get_target_property(files "${target}" SOURCES)
+  foreach(file IN LISTS files)
+    get_filename_component(leaf "${file}" NAME)
+    if(leaf MATCHES "^([a-z0-9_]+)__type_support[.]cpp$")
+      set(message_name "${CMAKE_MATCH_1}")
+      if(message_name IN_LIST _leaves)
+        list(APPEND children "${file}")
+      elseif(message_name IN_LIST _values)
+        list(APPEND values "${file}")
+      elseif(message_name IN_LIST _wrappers OR message_name STREQUAL "std_srv_int32")
+        list(APPEND parents "${file}")
+      else()
+        list(APPEND others "${file}")
+      endif()
+    else()
+      list(APPEND others "${file}")
+    endif()
+  endforeach()
+  set(ordered ${children} ${values} ${parents})
+  list(LENGTH ordered n)
+  if(NOT n EQUAL 21)
+    message(STATUS "Keeping generator groups for ${target} with ${n} known sources")
+    return()
+  endif()
+  set_property(TARGET "${target}" PROPERTY SOURCES ${others} ${ordered})
+  set_source_files_properties(${ordered} PROPERTIES UNITY_GROUP ordered)
+  message(STATUS "Grouped ${n} generated sources for ${target}")
+endfunction()
+
+foreach(flavour IN ITEMS cpp fastrtps_cpp introspection_cpp)
+  s10_group_support("${PROJECT_NAME}__rosidl_typesupport_${flavour}")
+endforeach()
+# Every conversion routine has a package and type prefix. Keep the three
+# Python module entry points in separate targets, as defined by ROSIDL.
+if(TARGET "${PROJECT_NAME}__rosidl_generator_py")
+  set_target_properties("${PROJECT_NAME}__rosidl_generator_py" PROPERTIES
+    UNITY_BUILD ON UNITY_BUILD_BATCH_SIZE 24)
+endif()

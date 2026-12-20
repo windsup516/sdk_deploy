@@ -54,6 +54,16 @@ foreach(_group IN ITEMS s10_transport s10_compute)
 endforeach()
 
 add_subdirectory("${_sdk}/interface" interface)
+if(S10_BATCH_GENERATED)
+  # The ROS callbacks and the hardware interface share the same type
+  # includes. The controller stays independent from message generation.
+  set_target_properties(s10_transport interface PROPERTIES
+    UNITY_BUILD ON UNITY_BUILD_BATCH_SIZE 8)
+  set_target_properties(s10_compute PROPERTIES UNITY_BUILD ON UNITY_BUILD_MODE GROUP)
+  set_source_files_properties("${_parts}/gamepad.cpp"
+    "${_sdk}/state_machine/parameters/s10_control_parameters.cpp"
+    PROPERTIES UNITY_GROUP local_input)
+endif()
 # A build-tree-only manifest works with isolated and merged installs.
 # Objects are inputs to the final linker and changes trigger relinking.
 file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/inputs.cmake" CONTENT

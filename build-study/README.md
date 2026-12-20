@@ -57,3 +57,14 @@ devices. The fixture's controller is the separate opt-in gait project.
 The main performance experiment still runs inference checks against
 both stock and modified gains without that overlay. These tests do not
 measure real-time scheduling or behavior on a physical robot.
+
+## Ordered ROSIDL units
+
+For the current Jazzy comparison add `-DS10_BATCH_GENERATED=ON` to both
+commands above, together with the overlap and compact endpoint switches.
+The regular generator still produces every type. Place children before
+parents in each C++ support library so a member's specialization is visible
+before it is used. The 21 Python converters share one C unit. The C type
+descriptions and the three separate Python module entry points keep
+their original linkage. The same Make pool builds the combined gamepad
+sources and the two transport sources. No generated code is checked in.
