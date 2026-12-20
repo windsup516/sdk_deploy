@@ -1,5 +1,9 @@
 cmake_minimum_required(VERSION 3.5)
 project(drdds)
+if(POLICY CMP0077)
+  cmake_policy(SET CMP0077 NEW)
+endif()
+include(cmake/native-defaults.cmake)
 
 # Default to C99
 if(NOT CMAKE_C_STANDARD)
@@ -140,6 +144,9 @@ if(S10_BATCH_GENERATED)
   include(cmake/ordered-support.cmake)
 endif()
 
+if(NOT S10_OVERLAP OR NOT S10_STAGE_LINK OR NOT S10_JAZZY_WORKSPACE)
+  file(REMOVE "${CMAKE_CURRENT_BINARY_DIR}/s10-stage/native-arm.txt")
+endif()
 if(S10_OVERLAP)
   set(BUILD_PLATFORM "x86" CACHE STRING "Target platform (x86 or arm)")
   add_subdirectory("../S10_sdk_deploy/cmake/overlap" s10-stage)

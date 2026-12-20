@@ -34,6 +34,12 @@ case "${S10_ORDER:-base-first}" in
     trial-first) order=(trial base) ;;
     *) echo "S10_ORDER must be base-first or trial-first"; exit 2 ;;
 esac
+extra=()
+if [ "$ARCH" != arm ]; then
+    extra=(-DS10_OVERLAP=ON -DS10_COMPACT_ENDPOINTS=ON -DS10_BATCH_GENERATED=ON
+           -DS10_PARALLEL_IDL=ON -DS10_STAGE_LINK=ON -DS10_SHARE_PARSE=ON
+           -DS10_NATIVE_CONFIG=ON -DS10_TEMPLATE_SCAN=ON)
+fi
 echo "Workspace order: ${order[*]}"
 for dir in "${order[@]}"; do
     cd "$root/$dir"
@@ -43,7 +49,7 @@ for dir in "${order[@]}"; do
             python3 "$root/trial/build-study/change.py"
         fi
         python3 "$root/trial/build-study/timed.py" "$kind" \
-            colcon build --packages-up-to s10_sdk_deploy --cmake-args "-DBUILD_PLATFORM=$ARCH" -DS10_OVERLAP=ON -DS10_COMPACT_ENDPOINTS=ON -DS10_BATCH_GENERATED=ON -DS10_PARALLEL_IDL=ON -DS10_STAGE_LINK=ON -DS10_SHARE_PARSE=ON -DS10_NATIVE_CONFIG=ON -DS10_TEMPLATE_SCAN=ON
+            colcon build --packages-up-to s10_sdk_deploy --cmake-args "-DBUILD_PLATFORM=$ARCH" "${extra[@]}"
         test -x install/s10_sdk_deploy/lib/s10_sdk_deploy/rl_deploy
         # Retain a byte-identical copy before the edit replaces the installed
         # program. All runtime checks take place after the timings.
@@ -55,6 +61,10 @@ for dir in "${order[@]}"; do
         fi
         cp -R src/S10_sdk_deploy/run_policy "$kind.policy"
         if [ "$dir" = trial ]; then
+            if [ "$ARCH" = arm ] && [ "$kind" = full ]; then
+                grep -F 'S10 native ARM workspace selected' log/latest_build/drdds/stdout.log
+                grep -F 'Installing the S10 native ARM workspace build' log/latest_build/s10_sdk_deploy/stdout.log
+            fi
             mapfile -t gains < <(find build -name s10_gains.cpp.o -type f)
             test "${#gains[@]}" -eq 1
             cp "${gains[0]}" "$kind.gains.o"

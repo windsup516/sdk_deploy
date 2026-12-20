@@ -66,6 +66,9 @@ if(S10_BATCH_GENERATED)
 endif()
 option(S10_STAGE_LINK "Link the executable in the shared native build" OFF)
 if(S10_STAGE_LINK)
+  if(S10_JAZZY_WORKSPACE AND BUILD_PLATFORM STREQUAL "arm")
+    file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/native-arm.txt" CONTENT "${_sdk}")
+  endif()
   # rclcpp and std_msgs have already been resolved in this directory.
   # The local ROSIDL targets replace the installed drdds imports.
   add_library(s10_ort SHARED IMPORTED)

@@ -1,5 +1,22 @@
 cmake_minimum_required(VERSION 3.10)
 
+# Only reuse a stage explicitly advertised by this adjacent drdds build.
+# A standalone app, a different platform or an opt-out uses the normal path.
+set(_s10_native "${CMAKE_BINARY_DIR}/../drdds/s10-stage/native-arm.txt")
+if(BUILD_PLATFORM STREQUAL "arm" AND "$ENV{ROS_DISTRO}" STREQUAL "jazzy"
+    AND EXISTS "${_s10_native}" AND NOT DEFINED S10_STAGE_LINK
+    AND NOT DEFINED S10_OVERLAP
+    AND (NOT DEFINED S10_JAZZY_WORKSPACE OR S10_JAZZY_WORKSPACE))
+  file(READ "${_s10_native}" _s10_origin)
+  get_filename_component(_s10_here "${CMAKE_CURRENT_SOURCE_DIR}" REALPATH)
+  if(_s10_origin STREQUAL _s10_here)
+    set(S10_STAGE_LINK ON)
+    set(S10_OVERLAP ON)
+    cmake_policy(SET CMP0077 NEW)
+    message(STATUS "Installing the S10 native ARM workspace build")
+  endif()
+endif()
+
 option(S10_STAGE_LINK "Link the executable in the shared native build" OFF)
 if(S10_STAGE_LINK)
   project(s10_sdk_deploy LANGUAGES NONE)
