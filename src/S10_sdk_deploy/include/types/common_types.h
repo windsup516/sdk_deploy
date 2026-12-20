@@ -1,7 +1,14 @@
 
 #pragma once
 
+// Components use vectors and matrices, without decompositions or rotations.
+// Keep the complete Eigen umbrella for the controller and standalone callers.
+#ifdef S10_COMPONENT_CORE_ONLY
+#include <Eigen/Core>
+#else
 #include <Eigen/Dense>
+#endif
+#include <cstring>
 #include <iostream>
 #include <iomanip>
 #include <vector>

@@ -12,6 +12,9 @@
 #pragma once
 
 #include "state_base.h"
+#if defined(S10_SPLIT_COMPONENTS) && defined(S10_COMPACT_ENDPOINTS)
+#include <rclcpp/utilities.hpp>
+#endif
 #include "safe_controller.hpp"
 
 class TimeTool {

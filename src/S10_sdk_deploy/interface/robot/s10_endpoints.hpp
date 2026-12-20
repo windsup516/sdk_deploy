@@ -8,8 +8,10 @@
 #include <string>
 #include <utility>
 #include <rosidl_runtime_cpp/message_type_support_decl.hpp>
+#ifndef S10_SPLIT_COMPONENTS
 #include <rclcpp/time.hpp>
 #include <rclcpp/utilities.hpp>
+#endif
 
 namespace rclcpp {
 class Node;

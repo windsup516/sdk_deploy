@@ -1,7 +1,7 @@
 name: S10 native ARM build comparison
 on:
   push:
-    branches: [s10/jazzy-native]
+    branches: [s10/jazzy-lean]
     paths:
       - "src/drdds/**"
       - "src/S10_sdk_deploy/**"

@@ -15,6 +15,9 @@
 #include "common_types.h"
 #include "robot_interface.h"
 #include "dds_types.h"
+#if defined(S10_SPLIT_COMPONENTS) && defined(S10_COMPACT_ENDPOINTS)
+#include <rclcpp/time.hpp>
+#endif
 
 #include "drdds/msg/joints_data.hpp"
 #include "drdds/msg/joints_data_cmd.hpp"

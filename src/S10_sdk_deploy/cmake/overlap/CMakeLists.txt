@@ -59,7 +59,11 @@ if(S10_BATCH_GENERATED)
   # includes. The controller stays independent from message generation.
   set_target_properties(s10_transport interface PROPERTIES
     UNITY_BUILD ON UNITY_BUILD_BATCH_SIZE 8)
-  set_target_properties(s10_compute PROPERTIES UNITY_BUILD ON UNITY_BUILD_MODE GROUP)
+  # These two groups use only Eigen/Core. Keep main.cpp independent with
+  # the full Eigen API for the quaternion and inverse used by the policy.
+  target_compile_definitions(s10_transport PRIVATE S10_COMPONENT_CORE_ONLY=1)
+  set_target_properties(s10_compute PROPERTIES UNITY_BUILD ON UNITY_BUILD_MODE GROUP
+    UNITY_BUILD_CODE_BEFORE_INCLUDE "#define S10_COMPONENT_CORE_ONLY 1")
   set_source_files_properties("${_parts}/gamepad.cpp"
     "${_sdk}/state_machine/parameters/s10_control_parameters.cpp"
     PROPERTIES UNITY_GROUP local_input)
