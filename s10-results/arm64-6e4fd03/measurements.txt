@@ -1,0 +1,161 @@
+PASS executable permissions, manifest, same-second and identical-mtime edits
+arm64 [ros@sha256:72ddfbf080e5aa3f12270626523dbfd8f38a2becb494ef19d40850196bf33adb]
+cmake version 3.28.3
+c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+ROS jazzy
+Common generator PYTHONHASHSEED=719
+Workspace order: base trial
+=== base full ===
+Running ['colcon', 'build', '--packages-up-to', 's10_sdk_deploy', '--cmake-args', '-DBUILD_PLATFORM=arm']
+Elapsed full 55.542940895000015
+Installed files: 578
+[ 95%] Building C object CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_std_msg_float32_s.c.o
+[ 95%] Building C object CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_std_msg_int32_s.c.o
+[ 96%] Building C object CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_std_status_s.c.o
+[ 96%] Building C object CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_steer_s.c.o
+[ 97%] Building C object CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_steer_value_s.c.o
+[ 97%] Building C object CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/srv/_std_srv_int32_s.c.o
+[ 97%] Building C object CMakeFiles/drdds_s__rosidl_typesupport_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_c.c.o
+[ 97%] Building C object CMakeFiles/drdds_s__rosidl_typesupport_fastrtps_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_fastrtps_c.c.o
+[ 97%] Building C object CMakeFiles/drdds_s__rosidl_typesupport_introspection_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_introspection_c.c.o
+[ 25%] Building CXX object interface/CMakeFiles/interface.dir/__/third_party/gamepad/src/gamepad.cpp.o
+[ 25%] Building CXX object interface/CMakeFiles/interface.dir/__/third_party/gamepad/src/skydroid_gamepad.cpp.o
+[ 37%] Building CXX object interface/CMakeFiles/interface.dir/__/third_party/gamepad/src/retroid_gamepad.cpp.o
+[ 50%] Building CXX object interface/CMakeFiles/interface.dir/__/third_party/gamepad/src/udp_receiver.cpp.o
+[ 87%] Building CXX object CMakeFiles/rl_deploy.dir/main.cpp.o
+[ 87%] Building CXX object CMakeFiles/rl_deploy.dir/state_machine/parameters/s10_control_parameters.cpp.o
+[100%] Linking CXX executable rl_deploy
+=== base edit ===
+src/S10_sdk_deploy/run_policy/s10_policy_runner.hpp 80, 80, 80, 0. -> 81, 80, 80, 0.
+src/S10_sdk_deploy/run_policy/s10_policy_runner.hpp 2, 2, 2, 0.8 -> 2.25, 2, 2, 0.8
+Running ['colcon', 'build', '--packages-up-to', 's10_sdk_deploy', '--cmake-args', '-DBUILD_PLATFORM=arm']
+Elapsed edit 36.16445291700006
+Installed files: 578
+[ 75%] Building CXX object CMakeFiles/rl_deploy.dir/main.cpp.o
+[ 87%] Linking CXX executable rl_deploy
+=== trial full ===
+Running ['colcon', 'build', '--packages-up-to', 's10_sdk_deploy', '--cmake-args', '-DBUILD_PLATFORM=arm']
+Elapsed full 10.288097046999951
+Matched installed executable to the shared build
+Installed files: 578
+[ 81%] Linking CXX executable rl_deploy
+[ 93%] Building C object CMakeFiles/drdds_s__rosidl_typesupport_fastrtps_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_fastrtps_c.c.o
+[ 93%] Building C object CMakeFiles/drdds_s__rosidl_typesupport_introspection_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_introspection_c.c.o
+[ 93%] Building C object CMakeFiles/drdds_s__rosidl_typesupport_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_c.c.o
+=== trial edit ===
+src/S10_sdk_deploy/run_policy/s10_gains.inc 80, 80, 80, 0. -> 81, 80, 80, 0.
+src/S10_sdk_deploy/run_policy/s10_gains.inc 2, 2, 2, 0.8 -> 2.25, 2, 2, 0.8
+Running ['colcon', 'build', '--packages-up-to', 's10_sdk_deploy', '--cmake-args', '-DBUILD_PLATFORM=arm']
+Elapsed edit 1.0337057979999145
+Matched installed executable to the shared build
+Installed files: 578
+[ 84%] Building CXX object s10-stage/CMakeFiles/rl_deploy.dir/work/trial/src/S10_sdk_deploy/run_policy/s10_gains.cpp.o
+[ 88%] Linking CXX executable rl_deploy
+full: 55.543 -> 10.288 s, ratio 18.523%
+edit: 36.164 -> 1.034 s, ratio 2.858%
+write /work/base.cdr: 29 CDR samples, all decoded fields equal
+393c4ec8d1c6c81efbc06d667325c211eee661771f1b16c69d172fcdec29de4b  full.trace
+d57e11f64335204051315831846970f7310816cb08b88b44902bb1b3d8c95465  edit.trace
+write /work/trial.cdr: 29 CDR samples, all decoded fields equal
+393c4ec8d1c6c81efbc06d667325c211eee661771f1b16c69d172fcdec29de4b  full.trace
+d57e11f64335204051315831846970f7310816cb08b88b44902bb1b3d8c95465  edit.trace
+read /work/trial.cdr: 29 CDR samples, all decoded fields equal
+read /work/base.cdr: 29 CDR samples, all decoded fields equal
+Byte offsets with the same decoded fields: RobotStatus.cdr [17, 18, 19, 25, 27, 33, 34, 35, 42, 43, 51, 102, 103, 104, 105, 106, 107, 141, 142, 143, 157, 158, 159, 176, 177, 179, 228, 229, 230, 231, 232, 234, 235]
+Byte offsets with the same decoded fields: nonempty-status.cdr [17, 18, 19, 33, 34, 35, 47, 59, 109, 110, 111, 112, 113, 114, 115, 149, 150, 165, 167, 178, 179, 186, 187, 194, 195, 200, 201, 202, 203, 284, 285, 286, 287, 288, 289, 290, 291]
+Global C functions: 907 in 11 libraries
+Development files: 371 content deltas: 0 []
+Generated sources and descriptions: 545 content deltas: 0
+PASS: decoded ROS fields and corresponding ONNX outputs (full and edit) agree.
+PASS component inputs: controller, gamepad, parameters, DDS, executor
+PASS: 1274 inference ticks, 560 output fields, 112 control words. Peak absolute error 1.95e-07.
+[ 42%] Building CXX object interface/CMakeFiles/interface.dir/__/third_party/gamepad/src/gamepad.cpp.o
+[ 42%] Building CXX object interface/CMakeFiles/interface.dir/__/third_party/gamepad/src/skydroid_gamepad.cpp.o
+[ 42%] Building CXX object interface/CMakeFiles/interface.dir/__/third_party/gamepad/src/retroid_gamepad.cpp.o
+[ 57%] Building CXX object interface/CMakeFiles/interface.dir/__/third_party/gamepad/src/udp_receiver.cpp.o
+[ 85%] Building CXX object CMakeFiles/s10_compact_fixture.dir/compact_fixture.cpp.o
+PASS: 1274 inference ticks, 560 output fields, 112 control words. Peak absolute error 1.95e-07.
+PASS base-full state machine: steady hip 80.0/2.0
+PASS base-edit state machine: steady hip 81.0/2.25
+PASS trial-full state machine: steady hip 80.0/2.0
+PASS trial-edit state machine: steady hip 81.0/2.25
+PASS installed full: 960 fields compared, peak error 0
+PASS installed edit: 960 fields compared, peak error 0
+cmake version 3.28.3
+c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+ROS jazzy
+Common generator PYTHONHASHSEED=719
+Workspace order: trial base
+=== trial full ===
+Running ['colcon', 'build', '--packages-up-to', 's10_sdk_deploy', '--cmake-args', '-DBUILD_PLATFORM=arm']
+Elapsed full 10.300492118999955
+Matched installed executable to the shared build
+Installed files: 578
+[ 88%] Building C object CMakeFiles/drdds_s__rosidl_typesupport_fastrtps_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_fastrtps_c.c.o
+[ 90%] Building C object CMakeFiles/drdds_s__rosidl_typesupport_introspection_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_introspection_c.c.o
+[ 93%] Building C object CMakeFiles/drdds_s__rosidl_typesupport_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_c.c.o
+=== trial edit ===
+src/S10_sdk_deploy/run_policy/s10_gains.inc 80, 80, 80, 0. -> 81, 80, 80, 0.
+src/S10_sdk_deploy/run_policy/s10_gains.inc 2, 2, 2, 0.8 -> 2.25, 2, 2, 0.8
+Running ['colcon', 'build', '--packages-up-to', 's10_sdk_deploy', '--cmake-args', '-DBUILD_PLATFORM=arm']
+Elapsed edit 1.0571327799999608
+Matched installed executable to the shared build
+Installed files: 578
+[ 84%] Building CXX object s10-stage/CMakeFiles/rl_deploy.dir/work/trial/src/S10_sdk_deploy/run_policy/s10_gains.cpp.o
+[ 95%] Linking CXX executable rl_deploy
+=== base full ===
+Running ['colcon', 'build', '--packages-up-to', 's10_sdk_deploy', '--cmake-args', '-DBUILD_PLATFORM=arm']
+Elapsed full 55.16251705100001
+Installed files: 578
+[ 95%] Building C object CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_std_msg_float32_s.c.o
+[ 95%] Building C object CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_std_msg_int32_s.c.o
+[ 96%] Building C object CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_std_status_s.c.o
+[ 96%] Building C object CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_steer_s.c.o
+[ 97%] Building C object CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_steer_value_s.c.o
+[ 97%] Building C object CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/srv/_std_srv_int32_s.c.o
+[ 97%] Building C object CMakeFiles/drdds_s__rosidl_typesupport_introspection_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_introspection_c.c.o
+[ 97%] Building C object CMakeFiles/drdds_s__rosidl_typesupport_fastrtps_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_fastrtps_c.c.o
+[ 97%] Building C object CMakeFiles/drdds_s__rosidl_typesupport_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_c.c.o
+[ 25%] Building CXX object interface/CMakeFiles/interface.dir/__/third_party/gamepad/src/retroid_gamepad.cpp.o
+[ 25%] Building CXX object interface/CMakeFiles/interface.dir/__/third_party/gamepad/src/gamepad.cpp.o
+[ 37%] Building CXX object interface/CMakeFiles/interface.dir/__/third_party/gamepad/src/skydroid_gamepad.cpp.o
+[ 50%] Building CXX object interface/CMakeFiles/interface.dir/__/third_party/gamepad/src/udp_receiver.cpp.o
+[ 87%] Building CXX object CMakeFiles/rl_deploy.dir/state_machine/parameters/s10_control_parameters.cpp.o
+[ 87%] Building CXX object CMakeFiles/rl_deploy.dir/main.cpp.o
+[100%] Linking CXX executable rl_deploy
+=== base edit ===
+src/S10_sdk_deploy/run_policy/s10_policy_runner.hpp 80, 80, 80, 0. -> 81, 80, 80, 0.
+src/S10_sdk_deploy/run_policy/s10_policy_runner.hpp 2, 2, 2, 0.8 -> 2.25, 2, 2, 0.8
+Running ['colcon', 'build', '--packages-up-to', 's10_sdk_deploy', '--cmake-args', '-DBUILD_PLATFORM=arm']
+Elapsed edit 36.17577987100003
+Installed files: 578
+[ 75%] Building CXX object CMakeFiles/rl_deploy.dir/main.cpp.o
+[ 87%] Linking CXX executable rl_deploy
+full: 55.163 -> 10.300 s, ratio 18.673%
+edit: 36.176 -> 1.057 s, ratio 2.922%
+write /work/base.cdr: 29 CDR samples, all decoded fields equal
+393c4ec8d1c6c81efbc06d667325c211eee661771f1b16c69d172fcdec29de4b  full.trace
+d57e11f64335204051315831846970f7310816cb08b88b44902bb1b3d8c95465  edit.trace
+write /work/trial.cdr: 29 CDR samples, all decoded fields equal
+393c4ec8d1c6c81efbc06d667325c211eee661771f1b16c69d172fcdec29de4b  full.trace
+d57e11f64335204051315831846970f7310816cb08b88b44902bb1b3d8c95465  edit.trace
+read /work/trial.cdr: 29 CDR samples, all decoded fields equal
+read /work/base.cdr: 29 CDR samples, all decoded fields equal
+Byte offsets with the same decoded fields: RobotStatus.cdr [17, 18, 19, 25, 27, 33, 34, 35, 42, 43, 51, 102, 103, 104, 105, 106, 107, 141, 142, 143, 157, 158, 159, 176, 177, 179, 228, 229, 230, 231, 232, 234, 235]
+Byte offsets with the same decoded fields: nonempty-status.cdr [17, 18, 19, 33, 34, 35, 47, 59, 109, 110, 111, 112, 113, 114, 115, 149, 150, 165, 167, 178, 179, 186, 187, 194, 195, 200, 201, 202, 203, 284, 285, 286, 287, 288, 289, 290, 291]
+Global C functions: 907 in 11 libraries
+Development files: 371 content deltas: 0 []
+Generated sources and descriptions: 545 content deltas: 0
+PASS: decoded ROS fields and corresponding ONNX outputs (full and edit) agree.
+PASS component inputs: controller, gamepad, parameters, DDS, executor
+PASS base-full state machine: steady hip 80.0/2.0
+PASS base-edit state machine: steady hip 81.0/2.25
+PASS trial-full state machine: steady hip 80.0/2.0
+PASS trial-edit state machine: steady hip 81.0/2.25
+PASS installed full: 960 fields compared, peak error 0
+PASS installed edit: 960 fields compared, peak error 0
+PASS app-only full: gain object, linked and installed executable match
+PASS app-only edit: gain object, linked and installed executable match
+base PASS gamepad 20 mode decisions and 2 axis updates
+standalone PASS gamepad 20 mode decisions and 2 axis updates
+split PASS gamepad 20 mode decisions and 2 axis updates
