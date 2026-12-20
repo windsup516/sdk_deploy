@@ -1,4 +1,5 @@
 """Keep the token stream of complete EmPy string templates within one generator."""
+from functools import lru_cache
 
 
 def install(em):
@@ -44,3 +45,29 @@ def install(em):
 
     em.Scanner = MessageScanner
     return streams
+
+
+def install_expressions(em):
+    """Compile a repeated template expression once. Never memoize its value."""
+    if getattr(em, '__version__', '') != '3.3.4' or getattr(em, '_exec', None) is not exec:
+        return
+
+    @lru_cache(maxsize=512)
+    def prepare(source, mode):
+        return compile(source, '<string>', mode, dont_inherit=True)
+
+    def evaluate(source, globals_, locals_=None):
+        if isinstance(source, str):
+            source = prepare(source.lstrip(' \t'), 'eval')
+        return eval(source, globals_, locals_)
+
+    def execute(source, globals_, locals_=None):
+        if isinstance(source, str):
+            source = prepare(source, 'exec')
+        exec(source, globals_, locals_)
+
+    # Do not touch builtins. These names belong to the generator's private
+    # copy of em. The original EmPy caller still supplies the environment.
+    em.eval = evaluate
+    em._exec = execute
+    return prepare.cache_info

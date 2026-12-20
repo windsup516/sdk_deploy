@@ -1,0 +1,642 @@
+GitHub Actions console excerpt. Runner log prefixes removed.
+https://github.com/windsup516/sdk_deploy/actions/runs/50604480324
+7d718133ea7604601914721b2c5a8d8b6f35960c
+2026-12-20T09:00:36Z
+
+arm64 [ros@sha256:72ddfbf080e5aa3f12270626523dbfd8f38a2becb494ef19d40850196bf33adb]
+aarch64
+4
+cmake version 3.28.3
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+ROS jazzy
+/usr/bin/colcon
+Common generator PYTHONHASHSEED=719
+=== base full ===
+Running ['colcon', 'build', '--packages-up-to', 's10_sdk_deploy', '--cmake-args', '-DBUILD_PLATFORM=arm', '-DS10_OVERLAP=ON', '-DS10_COMPACT_ENDPOINTS=ON', '-DS10_BATCH_GENERATED=ON', '-DS10_PARALLEL_IDL=ON', '-DS10_STAGE_LINK=ON', '-DS10_SHARE_PARSE=ON', '-DS10_NATIVE_CONFIG=ON', '-DS10_TEMPLATE_SCAN=ON']
+Starting >>> drdds
+Finished <<< drdds [17.8s]
+Starting >>> s10_sdk_deploy
+Finished <<< s10_sdk_deploy [36.7s]
+Summary: 2 packages finished [54.7s]
+Elapsed full 54.86282034399994
+073d14e475a0d478c94ad472323b32ec130dfde5682faf68d54deaf9befce399  install/s10_sdk_deploy/lib/s10_sdk_deploy/rl_deploy
+073d14e475a0d478c94ad472323b32ec130dfde5682faf68d54deaf9befce399  full.rl_deploy
+Installed files: 578
+[ 95%] Building C object CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_std_msg_float32_s.c.o
+[ 95%] Building C object CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_std_msg_int32_s.c.o
+[ 96%] Building C object CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_std_status_s.c.o
+[ 96%] Building C object CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_steer_s.c.o
+[ 97%] Building C object CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_steer_value_s.c.o
+[ 97%] Building C object CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/srv/_std_srv_int32_s.c.o
+[ 97%] Linking C shared library libdrdds__rosidl_generator_py.so
+[ 97%] Built target drdds__rosidl_generator_py
+[ 97%] Building C object CMakeFiles/drdds_s__rosidl_typesupport_fastrtps_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_fastrtps_c.c.o
+[ 97%] Building C object CMakeFiles/drdds_s__rosidl_typesupport_introspection_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_introspection_c.c.o
+[ 97%] Building C object CMakeFiles/drdds_s__rosidl_typesupport_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_c.c.o
+[ 99%] Linking C shared module rosidl_generator_py/drdds/drdds_s__rosidl_typesupport_c.so
+[ 99%] Linking C shared module rosidl_generator_py/drdds/drdds_s__rosidl_typesupport_introspection_c.so
+[100%] Linking C shared module rosidl_generator_py/drdds/drdds_s__rosidl_typesupport_fastrtps_c.so
+[100%] Built target drdds_s__rosidl_typesupport_c
+[100%] Built target drdds_s__rosidl_typesupport_introspection_c
+[100%] Built target drdds_s__rosidl_typesupport_fastrtps_c
+-- Generating done (0.0s)
+[ 37%] Building CXX object interface/CMakeFiles/interface.dir/__/third_party/gamepad/src/retroid_gamepad.cpp.o
+[ 37%] Building CXX object interface/CMakeFiles/interface.dir/__/third_party/gamepad/src/skydroid_gamepad.cpp.o
+[ 37%] Building CXX object interface/CMakeFiles/interface.dir/__/third_party/gamepad/src/gamepad.cpp.o
+[ 50%] Building CXX object interface/CMakeFiles/interface.dir/__/third_party/gamepad/src/udp_receiver.cpp.o
+[ 62%] Linking CXX static library libinterface.a
+[ 62%] Built target interface
+[ 87%] Building CXX object CMakeFiles/rl_deploy.dir/main.cpp.o
+[ 87%] Building CXX object CMakeFiles/rl_deploy.dir/state_machine/parameters/s10_control_parameters.cpp.o
+[100%] Linking CXX executable rl_deploy
+[100%] Built target rl_deploy
+2026-12-20+08:56:18.6192587790 drdds/rosidl_adapter/drdds/msg/BatteryData.idl
+2026-12-20+08:56:20.5941395280 drdds/Makefile
+2026-12-20+08:56:20.5982508170 drdds/drdds__py/Makefile
+2026-12-20+08:56:20.5991769610 drdds/drdds__rs/Makefile
+2026-12-20+08:56:21.1240050360 drdds/rosidl_generator_type_description/drdds/msg/BatteryData.json
+2026-12-20+08:56:21.3435005610 drdds/rosidl_generator_cpp/drdds/msg/battery_data.hpp
+2026-12-20+08:56:22.4451868580 drdds/rosidl_generator_c/drdds/msg/detail/battery_data__functions.c
+2026-12-20+08:56:22.7231939660 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/battery_data__type_support.c.o
+2026-12-20+08:56:22.7261940430 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/battery_data_value__description.c.o
+2026-12-20+08:56:22.7271940690 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/battery_data__description.c.o
+2026-12-20+08:56:22.7361942990 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/battery_data__functions.c.o
+2026-12-20+08:56:22.7546015930 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/battery_data_value__type_support.c.o
+2026-12-20+08:56:22.7631949890 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/gamepad_data__description.c.o
+2026-12-20+08:56:22.7711951940 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/battery_data_value__functions.c.o
+2026-12-20+08:56:22.7811954490 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/gamepad_data__functions.c.o
+2026-12-20+08:56:22.7821954750 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/gamepad_data__type_support.c.o
+2026-12-20+08:56:22.7991959100 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/imu_data__description.c.o
+2026-12-20+08:56:22.8101961910 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/imu_data__type_support.c.o
+2026-12-20+08:56:22.8151963190 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/imu_data__functions.c.o
+2026-12-20+08:56:22.8151963190 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/imu_data_value__description.c.o
+2026-12-20+08:56:22.8385134190 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/imu_data_value__type_support.c.o
+2026-12-20+08:56:22.8431970350 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/imu_data_value__functions.c.o
+2026-12-20+08:56:22.8681976740 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joint_cmd_value__description.c.o
+2026-12-20+08:56:22.8721977760 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joint_cmd_value__type_support.c.o
+2026-12-20+08:56:22.8771979040 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joint_data__description.c.o
+2026-12-20+08:56:22.8781979290 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joint_cmd_value__functions.c.o
+2026-12-20+08:56:22.9091987220 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joint_data__type_support.c.o
+2026-12-20+08:56:22.9141988500 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joint_data_cmd__description.c.o
+2026-12-20+08:56:22.9221990550 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joint_data__functions.c.o
+2026-12-20+08:56:22.9241991060 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joint_data_cmd__functions.c.o
+2026-12-20+08:56:22.9485774170 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joint_data_cmd__type_support.c.o
+2026-12-20+08:56:22.9511997960 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joint_value__type_support.c.o
+2026-12-20+08:56:22.9531998470 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joint_value__description.c.o
+2026-12-20+08:56:22.9662001800 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joint_value__functions.c.o
+2026-12-20+08:56:22.9892007680 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joints_data__description.c.o
+2026-12-20+08:56:22.9972009720 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joints_data__functions.c.o
+2026-12-20+08:56:23.0012010750 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joints_data__type_support.c.o
+2026-12-20+08:56:23.0092012790 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joints_data_cmd__description.c.o
+2026-12-20+08:56:23.0255553210 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joints_data_cmd__type_support.c.o
+2026-12-20+08:56:23.0332018930 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joints_data_cmd__functions.c.o
+2026-12-20+08:56:23.0342019180 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joints_data_cmd_value__description.c.o
+2026-12-20+08:56:23.0534297300 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joints_data_cmd_value__functions.c.o
+2026-12-20+08:56:23.0534297300 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joints_data_cmd_value__type_support.c.o
+2026-12-20+08:56:23.0692028130 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joints_data_value__description.c.o
+2026-12-20+08:56:23.0783506710 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joints_data_value__functions.c.o
+2026-12-20+08:56:23.0802030950 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/joints_data_value__type_support.c.o
+2026-12-20+08:56:23.0882032990 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/meta_type__description.c.o
+2026-12-20+08:56:23.1052037340 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/meta_type__type_support.c.o
+2026-12-20+08:56:23.1112038870 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/meta_type__functions.c.o
+2026-12-20+08:56:23.1182040660 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/robot_status__description.c.o
+2026-12-20+08:56:23.1372045520 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/robot_status__functions.c.o
+2026-12-20+08:56:23.1382045780 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/robot_status__type_support.c.o
+2026-12-20+08:56:23.1432047060 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/std_msg_float32__description.c.o
+2026-12-20+08:56:23.1582050890 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/std_msg_float32__functions.c.o
+2026-12-20+08:56:23.1652052680 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/std_msg_float32__type_support.c.o
+2026-12-20+08:56:23.1702053960 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/std_msg_int32__description.c.o
+2026-12-20+08:56:23.1842057540 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/std_msg_int32__functions.c.o
+2026-12-20+08:56:23.1852057800 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/std_msg_int32__type_support.c.o
+2026-12-20+08:56:23.1972060860 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/std_status__description.c.o
+2026-12-20+08:56:23.2105229630 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/std_status__functions.c.o
+2026-12-20+08:56:23.2135845210 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/std_status__type_support.c.o
+2026-12-20+08:56:23.2192066490 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/steer__description.c.o
+2026-12-20+08:56:23.2382071350 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/steer__functions.c.o
+2026-12-20+08:56:23.2382071350 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/steer__type_support.c.o
+2026-12-20+08:56:23.2442072880 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/steer_value__description.c.o
+2026-12-20+08:56:23.2602076970 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/steer_value__functions.c.o
+2026-12-20+08:56:23.2652078250 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/msg/detail/steer_value__type_support.c.o
+2026-12-20+08:56:23.2802082090 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/srv/detail/std_srv_int32__description.c.o
+2026-12-20+08:56:23.2942085670 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/srv/detail/std_srv_int32__type_support.c.o
+2026-12-20+08:56:23.3062088730 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/rosidl_generator_c/drdds/srv/detail/std_srv_int32__functions.c.o
+2026-12-20+08:56:23.3462098960 drdds/libdrdds__rosidl_generator_c.so
+2026-12-20+08:56:23.5005470590 drdds/rosidl_typesupport_c/drdds/msg/battery_data__type_support.cpp
+2026-12-20+08:56:23.5174333700 drdds/rosidl_typesupport_fastrtps_cpp/drdds/msg/detail/dds_fastrtps/battery_data__type_support.cpp
+2026-12-20+08:56:24.0922289710 drdds/rosidl_typesupport_introspection_cpp/drdds/msg/detail/battery_data__type_support.cpp
+2026-12-20+08:56:24.1052293040 drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/rosidl_typesupport_c/drdds/msg/battery_data__type_support.cpp.o
+2026-12-20+08:56:24.1422302500 drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/rosidl_typesupport_c/drdds/msg/battery_data_value__type_support.cpp.o
+2026-12-20+08:56:24.1782311700 drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/rosidl_typesupport_c/drdds/msg/gamepad_data__type_support.cpp.o
+2026-12-20+08:56:24.2142320910 drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/rosidl_typesupport_c/drdds/msg/imu_data__type_support.cpp.o
+2026-12-20+08:56:24.2504034560 drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/rosidl_typesupport_c/drdds/msg/imu_data_value__type_support.cpp.o
+2026-12-20+08:56:24.2865358120 drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/rosidl_typesupport_c/drdds/msg/joint_cmd_value__type_support.cpp.o
+2026-12-20+08:56:24.3234677880 drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/rosidl_typesupport_c/drdds/msg/joint_data__type_support.cpp.o
+2026-12-20+08:56:24.3602358240 drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/rosidl_typesupport_c/drdds/msg/joint_data_cmd__type_support.cpp.o
+2026-12-20+08:56:24.3962367450 drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/rosidl_typesupport_c/drdds/msg/joint_value__type_support.cpp.o
+2026-12-20+08:56:24.4242374610 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/drdds/msg/detail/battery_data__type_support.c.o
+2026-12-20+08:56:24.4324717910 drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/rosidl_typesupport_c/drdds/msg/joints_data__type_support.cpp.o
+2026-12-20+08:56:24.4602383810 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/drdds/msg/detail/battery_data_value__type_support.c.o
+2026-12-20+08:56:24.4692386110 drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/rosidl_typesupport_c/drdds/msg/joints_data_cmd__type_support.cpp.o
+2026-12-20+08:56:24.4922391990 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/drdds/msg/detail/gamepad_data__type_support.c.o
+2026-12-20+08:56:24.5064074420 drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/rosidl_typesupport_c/drdds/msg/joints_data_cmd_value__type_support.cpp.o
+2026-12-20+08:56:24.5252400430 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/drdds/msg/detail/imu_data__type_support.c.o
+2026-12-20+08:56:24.5422404780 drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/rosidl_typesupport_c/drdds/msg/joints_data_value__type_support.cpp.o
+2026-12-20+08:56:24.5572408610 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/drdds/msg/detail/imu_data_value__type_support.c.o
+2026-12-20+08:56:24.5786092960 drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/rosidl_typesupport_c/drdds/msg/meta_type__type_support.cpp.o
+2026-12-20+08:56:24.5912417310 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/drdds/msg/detail/joint_cmd_value__type_support.c.o
+2026-12-20+08:56:24.6152423440 drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/rosidl_typesupport_c/drdds/msg/robot_status__type_support.cpp.o
+2026-12-20+08:56:24.6252426000 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/drdds/msg/detail/joint_data__type_support.c.o
+2026-12-20+08:56:24.6566106660 drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/rosidl_typesupport_c/drdds/msg/std_msg_float32__type_support.cpp.o
+2026-12-20+08:56:24.6632435720 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/drdds/msg/detail/joint_data_cmd__type_support.c.o
+2026-12-20+08:56:24.6752438790 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/drdds/msg/detail/battery_data__type_support.cpp.o
+2026-12-20+08:56:24.6964566370 drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/rosidl_typesupport_c/drdds/msg/std_msg_int32__type_support.cpp.o
+2026-12-20+08:56:24.6992444920 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/drdds/msg/detail/joint_value__type_support.c.o
+2026-12-20+08:56:24.7322453360 drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/rosidl_typesupport_c/drdds/msg/std_status__type_support.cpp.o
+2026-12-20+08:56:24.7322453360 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/drdds/msg/detail/joints_data__type_support.c.o
+2026-12-20+08:56:24.7665988300 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/drdds/msg/detail/joints_data_cmd__type_support.c.o
+2026-12-20+08:56:24.7692462820 drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/rosidl_typesupport_c/drdds/msg/steer__type_support.cpp.o
+2026-12-20+08:56:24.7992470490 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/drdds/msg/detail/joints_data_cmd_value__type_support.c.o
+2026-12-20+08:56:24.8042471770 drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/rosidl_typesupport_c/drdds/msg/steer_value__type_support.cpp.o
+2026-12-20+08:56:24.8332479190 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/drdds/msg/detail/joints_data_value__type_support.c.o
+2026-12-20+08:56:24.8432481740 drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/rosidl_typesupport_c/drdds/srv/std_srv_int32__type_support.cpp.o
+2026-12-20+08:56:24.8662487630 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/drdds/msg/detail/meta_type__type_support.c.o
+2026-12-20+08:56:24.8779332530 drdds/libdrdds__rosidl_typesupport_c.so
+2026-12-20+08:56:24.9012496570 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/drdds/msg/detail/robot_status__type_support.c.o
+2026-12-20+08:56:24.9322504500 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/drdds/msg/detail/std_msg_float32__type_support.c.o
+2026-12-20+08:56:24.9642512680 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/drdds/msg/detail/std_msg_int32__type_support.c.o
+2026-12-20+08:56:24.9682513710 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/drdds/msg/detail/battery_data_value__type_support.cpp.o
+2026-12-20+08:56:24.9965456220 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/drdds/msg/detail/std_status__type_support.c.o
+2026-12-20+08:56:25.0282529050 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/drdds/msg/detail/steer__type_support.c.o
+2026-12-20+08:56:25.0492534420 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/drdds/msg/detail/dds_fastrtps/battery_data__type_support.cpp.o
+2026-12-20+08:56:25.0602537230 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/drdds/msg/detail/steer_value__type_support.c.o
+2026-12-20+08:56:25.1012547710 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/drdds/srv/detail/std_srv_int32__type_support.c.o
+2026-12-20+08:56:25.1304467580 drdds/libdrdds__rosidl_typesupport_introspection_c.so
+2026-12-20+08:56:25.1462559220 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/drdds/msg/detail/gamepad_data__type_support.cpp.o
+2026-12-20+08:56:25.1933555740 drdds/rosidl_typesupport_cpp/drdds/msg/battery_data__type_support.cpp
+2026-12-20+08:56:25.4012624420 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/drdds/msg/detail/imu_data__type_support.cpp.o
+2026-12-20+08:56:25.4142627750 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/drdds/msg/detail/dds_fastrtps/battery_data_value__type_support.cpp.o
+2026-12-20+08:56:25.5462661500 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/drdds/msg/detail/dds_fastrtps/gamepad_data__type_support.cpp.o
+2026-12-20+08:56:25.6652691930 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/drdds/msg/detail/imu_data_value__type_support.cpp.o
+2026-12-20+08:56:25.9412762500 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/drdds/msg/detail/dds_fastrtps/imu_data__type_support.cpp.o
+2026-12-20+08:56:25.9522765310 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/drdds/msg/detail/joint_cmd_value__type_support.cpp.o
+2026-12-20+08:56:26.0372787050 drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/drdds/msg/battery_data__type_support.cpp.o
+2026-12-20+08:56:26.2182833330 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/drdds/msg/detail/joint_data__type_support.cpp.o
+2026-12-20+08:56:26.2962853270 drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/drdds/msg/battery_data_value__type_support.cpp.o
+2026-12-20+08:56:26.3372863760 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/drdds/msg/detail/dds_fastrtps/imu_data_value__type_support.cpp.o
+2026-12-20+08:56:26.4852901600 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/drdds/msg/detail/joint_data_cmd__type_support.cpp.o
+2026-12-20+08:56:26.5622921290 drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/drdds/msg/gamepad_data__type_support.cpp.o
+2026-12-20+08:56:26.7722974980 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/drdds/msg/detail/dds_fastrtps/joint_cmd_value__type_support.cpp.o
+2026-12-20+08:56:26.7782976520 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/drdds/msg/detail/joint_value__type_support.cpp.o
+2026-12-20+08:56:26.8302989820 drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/drdds/msg/imu_data__type_support.cpp.o
+2026-12-20+08:56:27.0583048110 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/drdds/msg/detail/joints_data__type_support.cpp.o
+2026-12-20+08:56:27.0963057830 drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/drdds/msg/imu_data_value__type_support.cpp.o
+2026-12-20+08:56:27.1433069850 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/drdds/msg/detail/battery_data__type_support_c.cpp.o
+2026-12-20+08:56:27.1873081100 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/drdds/msg/detail/dds_fastrtps/joint_data__type_support.cpp.o
+2026-12-20+08:56:27.3313117920 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/drdds/msg/detail/joints_data_cmd__type_support.cpp.o
+2026-12-20+08:56:27.3563124310 drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/drdds/msg/joint_cmd_value__type_support.cpp.o
+2026-12-20+08:56:27.5443172380 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/drdds/msg/detail/battery_data_value__type_support_c.cpp.o
+2026-12-20+08:56:27.5973185940 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/drdds/msg/detail/dds_fastrtps/joint_data_cmd__type_support.cpp.o
+2026-12-20+08:56:27.6073188490 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/drdds/msg/detail/joints_data_cmd_value__type_support.cpp.o
+2026-12-20+08:56:27.6203191820 drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/drdds/msg/joint_data__type_support.cpp.o
+2026-12-20+08:56:27.8844727710 drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/drdds/msg/joint_data_cmd__type_support.cpp.o
+2026-12-20+08:56:27.8844727710 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/drdds/msg/detail/joints_data_value__type_support.cpp.o
+2026-12-20+08:56:27.9303271260 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/drdds/msg/detail/gamepad_data__type_support_c.cpp.o
+2026-12-20+08:56:28.0263295960 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/drdds/msg/detail/dds_fastrtps/joint_value__type_support.cpp.o
+2026-12-20+08:56:28.1453326580 drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/drdds/msg/joint_value__type_support.cpp.o
+2026-12-20+08:56:28.1483327350 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/drdds/msg/detail/meta_type__type_support.cpp.o
+2026-12-20+08:56:28.3083368520 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/drdds/msg/detail/imu_data__type_support_c.cpp.o
+2026-12-20+08:56:28.4123395270 drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/drdds/msg/joints_data__type_support.cpp.o
+2026-12-20+08:56:28.4223397850 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/drdds/msg/detail/dds_fastrtps/joints_data__type_support.cpp.o
+2026-12-20+08:56:28.4403402480 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/drdds/msg/detail/robot_status__type_support.cpp.o
+2026-12-20+08:56:28.6833465000 drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/drdds/msg/joints_data_cmd__type_support.cpp.o
+2026-12-20+08:56:28.6983468860 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/drdds/msg/detail/imu_data_value__type_support_c.cpp.o
+2026-12-20+08:56:28.7063470910 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/drdds/msg/detail/std_msg_float32__type_support.cpp.o
+2026-12-20+08:56:28.8193499990 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/drdds/msg/detail/dds_fastrtps/joints_data_cmd__type_support.cpp.o
+2026-12-20+08:56:28.9525450500 drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/drdds/msg/joints_data_cmd_value__type_support.cpp.o
+2026-12-20+08:56:28.9723539350 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/drdds/msg/detail/std_msg_int32__type_support.cpp.o
+2026-12-20+08:56:29.0953571000 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/drdds/msg/detail/joint_cmd_value__type_support_c.cpp.o
+2026-12-20+08:56:29.2123601100 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/drdds/msg/detail/dds_fastrtps/joints_data_cmd_value__type_support.cpp.o
+2026-12-20+08:56:29.2135926540 drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/drdds/msg/joints_data_value__type_support.cpp.o
+2026-12-20+08:56:29.2333606500 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/drdds/msg/detail/std_status__type_support.cpp.o
+2026-12-20+08:56:29.4793669790 drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/drdds/msg/meta_type__type_support.cpp.o
+2026-12-20+08:56:29.4863671590 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/drdds/msg/detail/joint_data__type_support_c.cpp.o
+2026-12-20+08:56:29.5013675450 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/drdds/msg/detail/steer__type_support.cpp.o
+2026-12-20+08:56:29.6093703240 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/drdds/msg/detail/dds_fastrtps/joints_data_value__type_support.cpp.o
+2026-12-20+08:56:29.7533740290 drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/drdds/msg/robot_status__type_support.cpp.o
+2026-12-20+08:56:29.7703744660 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/drdds/msg/detail/steer_value__type_support.cpp.o
+2026-12-20+08:56:29.8783772450 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/drdds/msg/detail/joint_data_cmd__type_support_c.cpp.o
+2026-12-20+08:56:30.0103806410 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/drdds/msg/detail/dds_fastrtps/meta_type__type_support.cpp.o
+2026-12-20+08:56:30.1183834200 drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/drdds/msg/std_msg_float32__type_support.cpp.o
+2026-12-20+08:56:30.1243835740 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/drdds/srv/detail/std_srv_int32__type_support.cpp.o
+2026-12-20+08:56:30.1913852980 drdds/libdrdds__rosidl_typesupport_introspection_cpp.so
+2026-12-20+08:56:30.2763874850 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/drdds/msg/detail/joint_value__type_support_c.cpp.o
+2026-12-20+08:56:30.3864557330 drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/drdds/msg/std_msg_int32__type_support.cpp.o
+2026-12-20+08:56:30.4463918590 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/drdds/msg/detail/dds_fastrtps/robot_status__type_support.cpp.o
+2026-12-20+08:56:30.6033958980 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/drdds/msg/detail/dds_fastrtps/std_msg_float32__type_support.cpp.o
+2026-12-20+08:56:30.6493970810 drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/drdds/msg/std_status__type_support.cpp.o
+2026-12-20+08:56:30.6643974670 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/drdds/msg/detail/joints_data__type_support_c.cpp.o
+2026-12-20+08:56:30.7143987540 drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/drdds/msg/steer__type_support.cpp.o
+2026-12-20+08:56:30.9764054940 drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/drdds/msg/steer_value__type_support.cpp.o
+2026-12-20+08:56:31.0014061380 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/drdds/msg/detail/dds_fastrtps/std_msg_int32__type_support.cpp.o
+2026-12-20+08:56:31.0414071670 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/drdds/msg/detail/joints_data_cmd__type_support_c.cpp.o
+2026-12-20+08:56:31.0434072180 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/drdds/msg/detail/dds_fastrtps/std_status__type_support.cpp.o
+2026-12-20+08:56:31.3034139080 drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/drdds/srv/std_srv_int32__type_support.cpp.o
+2026-12-20+08:56:31.3654655840 drdds/libdrdds__rosidl_typesupport_cpp.so
+2026-12-20+08:56:31.4104166610 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/drdds/msg/detail/dds_fastrtps/steer__type_support.cpp.o
+2026-12-20+08:56:31.4284171240 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/drdds/msg/detail/joints_data_value__type_support_c.cpp.o
+2026-12-20+08:56:31.4314172010 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/drdds/msg/detail/joints_data_cmd_value__type_support_c.cpp.o
+2026-12-20+08:56:31.7934265140 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/drdds/msg/detail/dds_fastrtps/steer_value__type_support.cpp.o
+2026-12-20+08:56:31.8174271320 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/drdds/msg/detail/meta_type__type_support_c.cpp.o
+2026-12-20+08:56:31.8734285730 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/drdds/msg/detail/robot_status__type_support_c.cpp.o
+2026-12-20+08:56:31.9584307600 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/drdds/srv/detail/dds_fastrtps/std_srv_int32__type_support.cpp.o
+2026-12-20+08:56:32.0251291880 drdds/libdrdds__rosidl_typesupport_fastrtps_cpp.so
+2026-12-20+08:56:32.1694361880 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/drdds/msg/detail/std_msg_float32__type_support_c.cpp.o
+2026-12-20+08:56:32.1974369090 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/drdds/msg/detail/std_msg_int32__type_support_c.cpp.o
+2026-12-20+08:56:32.2524383240 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/drdds/msg/detail/std_status__type_support_c.cpp.o
+2026-12-20+08:56:32.4144424920 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/drdds/msg/detail/steer__type_support_c.cpp.o
+2026-12-20+08:56:32.5494459650 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/drdds/msg/detail/steer_value__type_support_c.cpp.o
+2026-12-20+08:56:32.6104475340 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/drdds/srv/detail/std_srv_int32__type_support_c.cpp.o
+2026-12-20+08:56:32.6749868910 drdds/libdrdds__rosidl_typesupport_fastrtps_c.so
+2026-12-20+08:56:34.4724954400 drdds/rosidl_generator_py/drdds/msg/_battery_data_s.c
+2026-12-20+08:56:34.6354996340 drdds/CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_imu_data_s.c.o
+2026-12-20+08:56:34.6394997370 drdds/CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_battery_data_s.c.o
+2026-12-20+08:56:34.6394997370 drdds/CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_gamepad_data_s.c.o
+2026-12-20+08:56:34.6625003290 drdds/CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_battery_data_value_s.c.o
+2026-12-20+08:56:34.7475025160 drdds/CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_imu_data_value_s.c.o
+2026-12-20+08:56:34.7554011670 drdds/CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_joint_data_s.c.o
+2026-12-20+08:56:34.7605028500 drdds/CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_joint_cmd_value_s.c.o
+2026-12-20+08:56:34.7775032870 drdds/CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_joint_data_cmd_s.c.o
+2026-12-20+08:56:34.8615054490 drdds/CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_joints_data_s.c.o
+2026-12-20+08:56:34.8692407200 drdds/CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_joints_data_cmd_s.c.o
+2026-12-20+08:56:34.8715057060 drdds/CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_joint_value_s.c.o
+2026-12-20+08:56:34.8885061430 drdds/CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_joints_data_cmd_value_s.c.o
+2026-12-20+08:56:34.9725083040 drdds/CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_joints_data_value_s.c.o
+2026-12-20+08:56:34.9765084070 drdds/CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_meta_type_s.c.o
+2026-12-20+08:56:34.9955088960 drdds/CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_std_msg_float32_s.c.o
+2026-12-20+08:56:35.0025090760 drdds/CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_robot_status_s.c.o
+2026-12-20+08:56:35.0800428870 drdds/CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_std_msg_int32_s.c.o
+2026-12-20+08:56:35.0855112120 drdds/CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_std_status_s.c.o
+2026-12-20+08:56:35.1045117010 drdds/CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_steer_s.c.o
+2026-12-20+08:56:35.1145119580 drdds/CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/msg/_steer_value_s.c.o
+2026-12-20+08:56:35.2065143250 drdds/CMakeFiles/drdds__rosidl_generator_py.dir/rosidl_generator_py/drdds/srv/_std_srv_int32_s.c.o
+2026-12-20+08:56:35.2542008080 drdds/libdrdds__rosidl_generator_py.so
+2026-12-20+08:56:35.4315201140 drdds/CMakeFiles/drdds_s__rosidl_typesupport_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_c.c.o
+2026-12-20+08:56:35.4315201140 drdds/CMakeFiles/drdds_s__rosidl_typesupport_introspection_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_introspection_c.c.o
+2026-12-20+08:56:35.4355202160 drdds/CMakeFiles/drdds_s__rosidl_typesupport_fastrtps_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_fastrtps_c.c.o
+2026-12-20+08:56:35.4612608950 drdds/rosidl_generator_py/drdds/drdds_s__rosidl_typesupport_c.so
+2026-12-20+08:56:35.4622439360 drdds/rosidl_generator_py/drdds/drdds_s__rosidl_typesupport_introspection_c.so
+2026-12-20+08:56:35.4653619440 drdds/rosidl_generator_py/drdds/drdds_s__rosidl_typesupport_fastrtps_c.so
+2026-12-20+08:56:36.6015503450 s10_sdk_deploy/Makefile
+2026-12-20+08:56:36.6031090180 s10_sdk_deploy/interface/Makefile
+2026-12-20+08:56:37.0005606780 s10_sdk_deploy/interface/CMakeFiles/interface.dir/__/third_party/gamepad/src/udp_receiver.cpp.o
+2026-12-20+08:56:37.2355667630 s10_sdk_deploy/interface/CMakeFiles/interface.dir/__/third_party/gamepad/src/skydroid_gamepad.cpp.o
+2026-12-20+08:56:37.2385668410 s10_sdk_deploy/interface/CMakeFiles/interface.dir/__/third_party/gamepad/src/retroid_gamepad.cpp.o
+2026-12-20+08:56:37.3145688090 s10_sdk_deploy/interface/CMakeFiles/interface.dir/__/third_party/gamepad/src/gamepad.cpp.o
+2026-12-20+08:56:39.0116127540 s10_sdk_deploy/CMakeFiles/rl_deploy.dir/state_machine/parameters/s10_control_parameters.cpp.o
+2026-12-20+08:57:12.0285335870 s10_sdk_deploy/CMakeFiles/rl_deploy.dir/main.cpp.o
+2026-12-20+08:57:12.3615420640 s10_sdk_deploy/rl_deploy
+CXX_FLAGS = -O3 -DNDEBUG -std=gnu++17   -w -fPIC
+build/drdds/CMakeFiles/drdds__rosidl_generator_c.dir/flags.make
+build/drdds/CMakeFiles/drdds__rosidl_generator_py.dir/flags.make
+build/drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/flags.make
+build/drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/flags.make
+build/drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/flags.make
+build/drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/flags.make
+build/drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/flags.make
+build/drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/flags.make
+build/drdds/CMakeFiles/drdds_s__rosidl_typesupport_c.dir/flags.make
+build/drdds/CMakeFiles/drdds_s__rosidl_typesupport_fastrtps_c.dir/flags.make
+build/drdds/CMakeFiles/drdds_s__rosidl_typesupport_introspection_c.dir/flags.make
+=== base edit ===
+src/S10_sdk_deploy/run_policy/s10_policy_runner.hpp 80, 80, 80, 0. -> 81, 80, 80, 0.
+src/S10_sdk_deploy/run_policy/s10_policy_runner.hpp 2, 2, 2, 0.8 -> 2.25, 2, 2, 0.8
+Running ['colcon', 'build', '--packages-up-to', 's10_sdk_deploy', '--cmake-args', '-DBUILD_PLATFORM=arm', '-DS10_OVERLAP=ON', '-DS10_COMPACT_ENDPOINTS=ON', '-DS10_BATCH_GENERATED=ON', '-DS10_PARALLEL_IDL=ON', '-DS10_STAGE_LINK=ON', '-DS10_SHARE_PARSE=ON', '-DS10_NATIVE_CONFIG=ON', '-DS10_TEMPLATE_SCAN=ON']
+Starting >>> drdds
+Finished <<< drdds [0.41s]
+Starting >>> s10_sdk_deploy
+Finished <<< s10_sdk_deploy [35.0s]
+Summary: 2 packages finished [35.5s]
+Elapsed edit 35.668579847000046
+Installed files: 578
+[  1%] Built target drdds__rosidl_generator_type_description
+[  1%] Built target drdds__rs
+[  1%] Built target ament_cmake_python_copy_drdds
+[  1%] Built target drdds__cpp
+[ 29%] Built target drdds__rosidl_generator_c
+[ 49%] Built target drdds__rosidl_typesupport_c
+[ 49%] Built target drdds__rosidl_typesupport_introspection_c
+[ 59%] Built target drdds__rosidl_typesupport_fastrtps_cpp
+[ 77%] Built target drdds__rosidl_typesupport_introspection_cpp
+[ 78%] Built target drdds__rosidl_typesupport_cpp
+[ 88%] Built target drdds__rosidl_typesupport_fastrtps_c
+[ 88%] Built target drdds
+[ 88%] Built target drdds__py
+[ 97%] Built target drdds__rosidl_generator_py
+[ 98%] Built target drdds_s__rosidl_typesupport_c
+[ 99%] Built target drdds_s__rosidl_typesupport_fastrtps_c
+[100%] Built target drdds_s__rosidl_typesupport_introspection_c
+[100%] Built target ament_cmake_python_build_drdds_egg
+[ 62%] Built target interface
+[ 75%] Building CXX object CMakeFiles/rl_deploy.dir/main.cpp.o
+[ 87%] Linking CXX executable rl_deploy
+[100%] Built target rl_deploy
+=== trial full ===
+Running ['colcon', 'build', '--packages-up-to', 's10_sdk_deploy', '--cmake-args', '-DBUILD_PLATFORM=arm', '-DS10_OVERLAP=ON', '-DS10_COMPACT_ENDPOINTS=ON', '-DS10_BATCH_GENERATED=ON', '-DS10_PARALLEL_IDL=ON', '-DS10_STAGE_LINK=ON', '-DS10_SHARE_PARSE=ON', '-DS10_NATIVE_CONFIG=ON', '-DS10_TEMPLATE_SCAN=ON']
+Starting >>> drdds
+Finished <<< drdds [10.3s]
+Starting >>> s10_sdk_deploy
+Finished <<< s10_sdk_deploy [0.37s]
+Summary: 2 packages finished [10.8s]
+Elapsed full 11.009045354000023
+ea4a180074444743e629c82983ce1e92b349bddca39a832c5d75dc64c8fc4555  install/s10_sdk_deploy/lib/s10_sdk_deploy/rl_deploy
+ea4a180074444743e629c82983ce1e92b349bddca39a832c5d75dc64c8fc4555  full.rl_deploy
+Matched installed executable to the shared build
+Installed files: 578
+[ 68%] Linking CXX shared library libdrdds__rosidl_typesupport_introspection_cpp.so
+[ 68%] Built target s10_compute
+[ 70%] Generating C++ type support dispatch for ROS interfaces
+[ 70%] Built target drdds__rosidl_typesupport_introspection_cpp
+[ 72%] Building C object CMakeFiles/drdds__rosidl_generator_py.dir/Unity/unity_0_c.c.o
+[ 75%] Building CXX object CMakeFiles/drdds__rosidl_typesupport_cpp.dir/Unity/unity_ordered_cxx.cxx.o
+[ 75%] Built target s10_transport
+[ 75%] Built target s10_workspace_front
+[ 77%] Linking CXX shared library libdrdds__rosidl_typesupport_fastrtps_cpp.so
+[ 79%] Linking C shared library libdrdds__rosidl_generator_py.so
+[ 79%] Built target drdds__rosidl_generator_py
+[ 79%] Built target drdds__rosidl_typesupport_fastrtps_cpp
+[ 84%] Building C object CMakeFiles/drdds_s__rosidl_typesupport_introspection_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_introspection_c.c.o
+[ 84%] Building C object CMakeFiles/drdds_s__rosidl_typesupport_fastrtps_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_fastrtps_c.c.o
+[ 86%] Building C object CMakeFiles/drdds_s__rosidl_typesupport_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_c.c.o
+[ 90%] Linking C shared module rosidl_generator_py/drdds/drdds_s__rosidl_typesupport_introspection_c.so
+[ 90%] Linking C shared module rosidl_generator_py/drdds/drdds_s__rosidl_typesupport_fastrtps_c.so
+[ 93%] Linking C shared module rosidl_generator_py/drdds/drdds_s__rosidl_typesupport_c.so
+[ 93%] Built target drdds_s__rosidl_typesupport_introspection_c
+[ 93%] Built target drdds_s__rosidl_typesupport_fastrtps_c
+[ 93%] Built target drdds_s__rosidl_typesupport_c
+[ 95%] Linking CXX shared library libdrdds__rosidl_typesupport_cpp.so
+[ 95%] Built target drdds__rosidl_typesupport_cpp
+[ 97%] Building CXX object s10-stage/CMakeFiles/rl_deploy.dir/work/trial/src/S10_sdk_deploy/run_policy/s10_gains.cpp.o
+[ 97%] Built target drdds
+[100%] Linking CXX executable rl_deploy
+[100%] Built target rl_deploy
+-- Generating done (0.0s)
+[1.516s] -- Configuring done (1.5s)
+[1.588s] -- Generating done (0.0s)
+[1.679s] [  4%] Generating type hashes for ROS interfaces
+[1.679s] [  4%] Building CXX object s10-stage/CMakeFiles/s10_compute.dir/Unity/unity_local_input_cxx.cxx.o
+[1.679s] [  6%] Generating Rust code for ROS interfaces
+[1.694s] [  9%] Building CXX object s10-stage/CMakeFiles/s10_compute.dir/work/trial/src/S10_sdk_deploy/main.cpp.o
+[2.257s] [ 11%] Building CXX object s10-stage/CMakeFiles/s10_executor.dir/native_node.cpp.o
+[2.304s] [ 13%] Building CXX object s10-stage/interface/CMakeFiles/interface.dir/Unity/unity_0_cxx.cxx.o
+[3.137s] [ 15%] Linking CXX static library libinterface.a
+[3.182s] [ 18%] Generating C++ code for ROS interfaces
+[4.076s] [ 20%] Generating C code for ROS interfaces
+[5.115s] [ 22%] Generating Python code for ROS interfaces
+[5.307s] [ 27%] Building C object CMakeFiles/drdds__rosidl_generator_c.dir/Unity/unity_functions_c.c.o
+[5.599s] [ 29%] Building C object CMakeFiles/drdds__rosidl_generator_c.dir/Unity/unity_handles_c.c.o
+[5.640s] [ 31%] Building C object CMakeFiles/drdds__rosidl_generator_c.dir/s10_descriptions.c.o
+[5.740s] [ 34%] Linking C shared library libdrdds__rosidl_generator_c.so
+[5.794s] [ 36%] Building CXX object s10-stage/CMakeFiles/s10_transport.dir/Unity/unity_0_cxx.cxx.o
+[5.852s] [ 38%] Generating C type support for eProsima Fast-RTPS
+[6.403s] [ 40%] Building CXX object CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/Unity/unity_0_cxx.cxx.o
+[7.113s] [ 43%] Linking CXX shared library libdrdds__rosidl_typesupport_fastrtps_c.so
+[7.189s] [ 45%] Generating C introspection for ROS interfaces
+[7.614s] [ 47%] Building C object CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/Unity/unity_0_c.c.o
+[7.710s] [ 50%] Linking C shared library libdrdds__rosidl_typesupport_introspection_c.so
+[7.747s] [ 52%] Generating C type support dispatch for ROS interfaces
+[7.998s] [ 54%] Building CXX object CMakeFiles/drdds__rosidl_typesupport_c.dir/Unity/unity_0_cxx.cxx.o
+[8.058s] [ 56%] Linking CXX shared library libdrdds__rosidl_typesupport_c.so
+[8.104s] [ 59%] Generating C++ type support for eProsima Fast-RTPS
+[8.128s] [ 61%] Generating C++ introspection for ROS interfaces
+[8.557s] [ 63%] Building CXX object CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/Unity/unity_ordered_cxx.cxx.o
+[8.653s] [ 65%] Building CXX object CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/Unity/unity_ordered_cxx.cxx.o
+[9.158s] [ 68%] Linking CXX shared library libdrdds__rosidl_typesupport_introspection_cpp.so
+[9.207s] [ 70%] Generating C++ type support dispatch for ROS interfaces
+[9.240s] [ 72%] Building C object CMakeFiles/drdds__rosidl_generator_py.dir/Unity/unity_0_c.c.o
+[9.469s] [ 75%] Building CXX object CMakeFiles/drdds__rosidl_typesupport_cpp.dir/Unity/unity_ordered_cxx.cxx.o
+[9.578s] [ 77%] Linking CXX shared library libdrdds__rosidl_typesupport_fastrtps_cpp.so
+[9.593s] [ 79%] Linking C shared library libdrdds__rosidl_generator_py.so
+[9.656s] [ 84%] Building C object CMakeFiles/drdds_s__rosidl_typesupport_introspection_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_introspection_c.c.o
+[9.656s] [ 84%] Building C object CMakeFiles/drdds_s__rosidl_typesupport_fastrtps_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_fastrtps_c.c.o
+[9.662s] [ 86%] Building C object CMakeFiles/drdds_s__rosidl_typesupport_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_c.c.o
+[9.808s] [ 90%] Linking C shared module rosidl_generator_py/drdds/drdds_s__rosidl_typesupport_introspection_c.so
+[9.808s] [ 90%] Linking C shared module rosidl_generator_py/drdds/drdds_s__rosidl_typesupport_fastrtps_c.so
+[9.809s] [ 93%] Linking C shared module rosidl_generator_py/drdds/drdds_s__rosidl_typesupport_c.so
+[9.853s] [ 95%] Linking CXX shared library libdrdds__rosidl_typesupport_cpp.so
+[9.927s] [ 97%] Building CXX object s10-stage/CMakeFiles/rl_deploy.dir/work/trial/src/S10_sdk_deploy/run_policy/s10_gains.cpp.o
+[9.946s] [100%] Linking CXX executable rl_deploy
+build/drdds/s10-stage/interface/CMakeFiles/interface.dir/Unity/unity_0_cxx.cxx
+build/drdds/s10-stage/CMakeFiles/s10_transport.dir/Unity/unity_0_cxx.cxx
+build/drdds/s10-stage/CMakeFiles/s10_compute.dir/Unity/unity_local_input_cxx.cxx
+build/drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/Unity/unity_0_cxx.cxx
+build/drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/Unity/unity_0_cxx.cxx
+build/drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/Unity/unity_ordered_cxx.cxx
+build/drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/Unity/unity_ordered_cxx.cxx
+build/drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/Unity/unity_ordered_cxx.cxx
+build/drdds/CMakeFiles/drdds__rosidl_generator_py.dir/Unity/unity_0_c.c
+build/drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/Unity/unity_0_c.c
+build/drdds/CMakeFiles/drdds__rosidl_generator_c.dir/Unity/unity_handles_c.c
+build/drdds/CMakeFiles/drdds__rosidl_generator_c.dir/Unity/unity_functions_c.c
+-- Sharing Jazzy IDL syntax trees with rosidl_generator_type_description
+-- Sharing Jazzy IDL syntax trees with rosidl_generator_c
+-- Sharing Jazzy IDL syntax trees with rosidl_generator_cpp
+-- Sharing Jazzy IDL syntax trees with rosidl_generator_py
+-- Sharing Jazzy IDL syntax trees with rosidl_typesupport_c
+-- Sharing Jazzy IDL syntax trees with rosidl_typesupport_cpp
+-- Sharing Jazzy IDL syntax trees with rosidl_typesupport_fastrtps_c
+-- Sharing Jazzy IDL syntax trees with rosidl_typesupport_fastrtps_cpp
+-- Sharing Jazzy IDL syntax trees with rosidl_typesupport_introspection_c
+-- Sharing Jazzy IDL syntax trees with rosidl_typesupport_introspection_cpp
+-- Grouped 21 generated sources for drdds__rosidl_typesupport_cpp
+-- Grouped 21 generated sources for drdds__rosidl_typesupport_fastrtps_cpp
+-- Grouped 21 generated sources for drdds__rosidl_typesupport_introspection_cpp
+Jazzy EmPy rosidl_generator_type_description templates 0
+Jazzy IDL rosidl_generator_type_description shared 0 published 21
+Jazzy EmPy rosidl_generator_cpp templates 13
+Jazzy IDL rosidl_generator_cpp shared 21 published 0
+Jazzy EmPy rosidl_generator_c templates 14
+Jazzy IDL rosidl_generator_c shared 21 published 0
+Jazzy EmPy rosidl_generator_py templates 8
+Jazzy IDL rosidl_generator_py shared 42 published 0
+Jazzy EmPy rosidl_typesupport_fastrtps_c templates 6
+Jazzy IDL rosidl_typesupport_fastrtps_c shared 21 published 0
+Jazzy EmPy rosidl_typesupport_introspection_c templates 6
+Jazzy IDL rosidl_typesupport_introspection_c shared 21 published 0
+Jazzy EmPy rosidl_typesupport_c templates 3
+Jazzy IDL rosidl_typesupport_c shared 21 published 0
+Jazzy EmPy rosidl_typesupport_introspection_cpp templates 6
+Jazzy IDL rosidl_typesupport_introspection_cpp shared 21 published 0
+Jazzy EmPy rosidl_typesupport_fastrtps_cpp templates 6
+Jazzy IDL rosidl_typesupport_fastrtps_cpp shared 21 published 0
+Jazzy EmPy rosidl_typesupport_cpp templates 3
+Jazzy IDL rosidl_typesupport_cpp shared 21 published 0
+2026-12-20+08:57:49.1851106010 drdds/rosidl_adapter/drdds/msg/BatteryData.idl
+2026-12-20+08:57:50.0955054100 drdds/Makefile
+2026-12-20+08:57:50.0991834800 drdds/drdds__py/Makefile
+2026-12-20+08:57:50.1001395650 drdds/drdds__rs/Makefile
+2026-12-20+08:57:50.1095058300 drdds/s10-stage/Makefile
+2026-12-20+08:57:50.1107180750 drdds/s10-stage/interface/Makefile
+2026-12-20+08:57:50.6534799920 drdds/rosidl_generator_type_description/drdds/msg/BatteryData.json
+2026-12-20+08:57:51.6525521500 drdds/s10-stage/interface/CMakeFiles/interface.dir/Unity/unity_0_cxx.cxx.o
+2026-12-20+08:57:51.7678293700 drdds/rosidl_generator_cpp/drdds/msg/battery_data.hpp
+2026-12-20+08:57:53.0755948680 drdds/rosidl_generator_c/drdds/msg/detail/battery_data__functions.c
+2026-12-20+08:57:53.3906043240 drdds/s10-stage/CMakeFiles/s10_executor.dir/native_node.cpp.o
+2026-12-20+08:57:54.1146256760 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/Unity/unity_functions_c.c.o
+2026-12-20+08:57:54.1556267250 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/Unity/unity_handles_c.c.o
+2026-12-20+08:57:54.2336287200 drdds/rosidl_generator_py/drdds/msg/_battery_data_s.c
+2026-12-20+08:57:54.2556292830 drdds/CMakeFiles/drdds__rosidl_generator_c.dir/s10_descriptions.c.o
+2026-12-20+08:57:54.2924933540 drdds/libdrdds__rosidl_generator_c.so
+2026-12-20+08:57:55.6266643570 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/Unity/unity_0_cxx.cxx.o
+2026-12-20+08:57:55.6916660200 drdds/libdrdds__rosidl_typesupport_fastrtps_c.so
+2026-12-20+08:57:56.2226816940 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/Unity/unity_0_c.c.o
+2026-12-20+08:57:56.2534341590 drdds/libdrdds__rosidl_typesupport_introspection_c.so
+2026-12-20+08:57:56.3385441010 drdds/rosidl_typesupport_c/drdds/msg/battery_data__type_support.cpp
+2026-12-20+08:57:56.5726933650 drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/Unity/unity_0_cxx.cxx.o
+2026-12-20+08:57:56.6093052340 drdds/libdrdds__rosidl_typesupport_c.so
+2026-12-20+08:57:56.6396955990 drdds/s10-stage/CMakeFiles/s10_compute.dir/work/trial/src/S10_sdk_deploy/main.cpp.o
+2026-12-20+08:57:56.7165377940 drdds/rosidl_typesupport_fastrtps_cpp/drdds/msg/detail/dds_fastrtps/battery_data__type_support.cpp
+2026-12-20+08:57:56.8367021690 drdds/rosidl_typesupport_introspection_cpp/drdds/msg/detail/battery_data__type_support.cpp
+2026-12-20+08:57:57.6677298810 drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/Unity/unity_ordered_cxx.cxx.o
+2026-12-20+08:57:57.7097312810 drdds/s10-stage/CMakeFiles/s10_compute.dir/Unity/unity_local_input_cxx.cxx.o
+2026-12-20+08:57:57.7384591510 drdds/libdrdds__rosidl_typesupport_introspection_cpp.so
+2026-12-20+08:57:57.8011244250 drdds/rosidl_typesupport_cpp/drdds/msg/battery_data__type_support.cpp
+2026-12-20+08:57:57.9897406190 drdds/s10-stage/CMakeFiles/s10_transport.dir/Unity/unity_0_cxx.cxx.o
+2026-12-20+08:57:58.0907439870 drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/Unity/unity_ordered_cxx.cxx.o
+2026-12-20+08:57:58.1077445530 drdds/CMakeFiles/drdds__rosidl_generator_py.dir/Unity/unity_0_c.c.o
+2026-12-20+08:57:58.1512639090 drdds/libdrdds__rosidl_generator_py.so
+2026-12-20+08:57:58.1567461880 drdds/libdrdds__rosidl_typesupport_fastrtps_cpp.so
+2026-12-20+08:57:58.3227517230 drdds/CMakeFiles/drdds_s__rosidl_typesupport_fastrtps_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_fastrtps_c.c.o
+2026-12-20+08:57:58.3227517230 drdds/CMakeFiles/drdds_s__rosidl_typesupport_introspection_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_introspection_c.c.o
+2026-12-20+08:57:58.3237517570 drdds/CMakeFiles/drdds_s__rosidl_typesupport_c.dir/rosidl_generator_py/drdds/_drdds_s.ep.rosidl_typesupport_c.c.o
+2026-12-20+08:57:58.3514440640 drdds/rosidl_generator_py/drdds/drdds_s__rosidl_typesupport_introspection_c.so
+2026-12-20+08:57:58.3519157440 drdds/rosidl_generator_py/drdds/drdds_s__rosidl_typesupport_fastrtps_c.so
+2026-12-20+08:57:58.3571146690 drdds/rosidl_generator_py/drdds/drdds_s__rosidl_typesupport_c.so
+2026-12-20+08:57:58.3687532570 drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/Unity/unity_ordered_cxx.cxx.o
+2026-12-20+08:57:58.4252223560 drdds/libdrdds__rosidl_typesupport_cpp.so
+2026-12-20+08:57:58.4633513880 drdds/s10-stage/CMakeFiles/rl_deploy.dir/work/trial/src/S10_sdk_deploy/run_policy/s10_gains.cpp.o
+2026-12-20+08:57:58.6727633950 drdds/s10-stage/rl_deploy
+2026-12-20+08:57:59.1745801690 s10_sdk_deploy/Makefile
+CXX_FLAGS = -O3 -DNDEBUG -std=gnu++17 -w -fPIC
+CXX_FLAGS = -O3 -DNDEBUG -std=gnu++17 -w -fPIC
+build/drdds/CMakeFiles/drdds__rosidl_generator_c.dir/flags.make
+build/drdds/CMakeFiles/drdds__rosidl_generator_py.dir/flags.make
+build/drdds/CMakeFiles/drdds__rosidl_typesupport_c.dir/flags.make
+build/drdds/CMakeFiles/drdds__rosidl_typesupport_cpp.dir/flags.make
+build/drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_c.dir/flags.make
+build/drdds/CMakeFiles/drdds__rosidl_typesupport_fastrtps_cpp.dir/flags.make
+build/drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_c.dir/flags.make
+build/drdds/CMakeFiles/drdds__rosidl_typesupport_introspection_cpp.dir/flags.make
+build/drdds/CMakeFiles/drdds_s__rosidl_typesupport_c.dir/flags.make
+build/drdds/CMakeFiles/drdds_s__rosidl_typesupport_fastrtps_c.dir/flags.make
+build/drdds/CMakeFiles/drdds_s__rosidl_typesupport_introspection_c.dir/flags.make
+build/drdds/s10-stage/CMakeFiles/rl_deploy.dir/flags.make
+build/drdds/s10-stage/CMakeFiles/s10_compute.dir/flags.make
+build/drdds/s10-stage/CMakeFiles/s10_executor.dir/flags.make
+build/drdds/s10-stage/CMakeFiles/s10_transport.dir/flags.make
+build/drdds/s10-stage/interface/CMakeFiles/interface.dir/flags.make
+=== trial edit ===
+src/S10_sdk_deploy/run_policy/s10_gains.inc 80, 80, 80, 0. -> 81, 80, 80, 0.
+src/S10_sdk_deploy/run_policy/s10_gains.inc 2, 2, 2, 0.8 -> 2.25, 2, 2, 0.8
+Running ['colcon', 'build', '--packages-up-to', 's10_sdk_deploy', '--cmake-args', '-DBUILD_PLATFORM=arm', '-DS10_OVERLAP=ON', '-DS10_COMPACT_ENDPOINTS=ON', '-DS10_BATCH_GENERATED=ON', '-DS10_PARALLEL_IDL=ON', '-DS10_STAGE_LINK=ON', '-DS10_SHARE_PARSE=ON', '-DS10_NATIVE_CONFIG=ON', '-DS10_TEMPLATE_SCAN=ON']
+Starting >>> drdds
+Finished <<< drdds [0.53s]
+Starting >>> s10_sdk_deploy
+Finished <<< s10_sdk_deploy [0.06s]
+Summary: 2 packages finished [0.70s]
+Elapsed edit 0.8830746639999916
+Matched installed executable to the shared build
+Installed files: 578
+[  2%] Built target drdds__rosidl_generator_type_description
+[  4%] Built target drdds__rs
+[  4%] Built target ament_cmake_python_copy_drdds
+[  9%] Built target s10_compute
+[ 13%] Built target interface
+[ 15%] Built target s10_executor
+[ 18%] Built target drdds__cpp
+[ 31%] Built target drdds__rosidl_generator_c
+[ 34%] Built target drdds__py
+[ 36%] Built target s10_transport
+[ 43%] Built target drdds__rosidl_typesupport_fastrtps_c
+[ 50%] Built target drdds__rosidl_typesupport_introspection_c
+[ 56%] Built target drdds__rosidl_typesupport_c
+[ 63%] Built target drdds__rosidl_typesupport_fastrtps_cpp
+[ 70%] Built target drdds__rosidl_typesupport_introspection_cpp
+[ 77%] Built target drdds__rosidl_typesupport_cpp
+[ 81%] Built target drdds__rosidl_generator_py
+[ 81%] Built target s10_workspace_front
+[ 81%] Built target drdds
+[ 84%] Building CXX object s10-stage/CMakeFiles/rl_deploy.dir/work/trial/src/S10_sdk_deploy/run_policy/s10_gains.cpp.o
+[ 88%] Built target drdds_s__rosidl_typesupport_fastrtps_c
+[ 93%] Built target drdds_s__rosidl_typesupport_introspection_c
+[ 95%] Linking CXX executable rl_deploy
+[100%] Built target drdds_s__rosidl_typesupport_c
+[100%] Built target ament_cmake_python_build_drdds_egg
+[100%] Built target rl_deploy
+full: 54.863 -> 11.009 s, ratio 20.066%
+edit: 35.669 -> 0.883 s, ratio 2.476%
+write /work/base.cdr: 29 CDR samples, all decoded fields equal
+	libdrdds__rosidl_typesupport_cpp.so => /work/base/install/drdds/lib/libdrdds__rosidl_typesupport_cpp.so (0x0000ff06294f0000)
+	libonnxruntime.so.1 => /work/base/src/S10_sdk_deploy/third_party/onnxruntime/arm/lib/libonnxruntime.so.1 (0x0000ff0628400000)
+Offline inference: base full
+224 inference calls, all 16 joints checked, steady hip kp=80 kd=2
+393c4ec8d1c6c81efbc06d667325c211eee661771f1b16c69d172fcdec29de4b  full.trace
+Offline inference: base edit
+224 inference calls, all 16 joints checked, steady hip kp=81 kd=2.25
+d57e11f64335204051315831846970f7310816cb08b88b44902bb1b3d8c95465  edit.trace
+write /work/trial.cdr: 29 CDR samples, all decoded fields equal
+	libdrdds__rosidl_typesupport_cpp.so => /work/trial/install/drdds/lib/libdrdds__rosidl_typesupport_cpp.so (0x0000ff64e6f00000)
+	libonnxruntime.so.1 => /work/trial/src/S10_sdk_deploy/third_party/onnxruntime/arm/lib/libonnxruntime.so.1 (0x0000ff64e5e10000)
+Offline inference: trial full
+224 inference calls, all 16 joints checked, steady hip kp=80 kd=2
+393c4ec8d1c6c81efbc06d667325c211eee661771f1b16c69d172fcdec29de4b  full.trace
+Offline inference: trial edit
+224 inference calls, all 16 joints checked, steady hip kp=81 kd=2.25
+d57e11f64335204051315831846970f7310816cb08b88b44902bb1b3d8c95465  edit.trace
+read /work/trial.cdr: 29 CDR samples, all decoded fields equal
+read /work/base.cdr: 29 CDR samples, all decoded fields equal
+Byte offsets with the same decoded fields: BatteryDataValue.cdr [27]
+Byte offsets with the same decoded fields: RobotStatus.cdr [17, 18, 19, 25, 26, 27, 33, 34, 35, 42, 43, 51, 101, 104, 105, 106, 107, 141, 157, 158, 159, 176, 177, 178, 179, 228, 229, 230, 231, 232, 233, 234, 235]
+Byte offsets with the same decoded fields: nonempty-status.cdr [17, 18, 19, 33, 34, 35, 47, 59, 109, 110, 111, 112, 113, 114, 115, 149, 150, 151, 165, 166, 167, 178, 179, 186, 187, 194, 195, 200, 201, 202, 203, 284, 285, 286, 287, 288, 289, 290]
+Global C functions: 907 in 11 libraries
+Development files: 371 content deltas: 0 []
+Generated sources and descriptions: 545 content deltas: 0
+PASS: decoded ROS fields and corresponding ONNX outputs (full and edit) agree.
+
+Additional loopback checks (selected console lines)
+case 0, axes (0.0, 0.0, 0.0), 16 joints, max absolute error 8.86e-08
+case 1, axes (0.05, 0.0, 0.0), 16 joints, max absolute error 1.95e-07
+case 2, axes (0.0, 0.05, 0.0), 16 joints, max absolute error 9.03e-08
+case 3, axes (0.0, 0.0, 0.05), 16 joints, max absolute error 1.35e-07
+case 4, axes (-0.05, 0.0, 0.0), 16 joints, max absolute error 1.35e-07
+case 5, axes (0.05, 0.05, 0.0), 16 joints, max absolute error 1.35e-07
+case 6, axes (0.35, 0.0, 0.0), 16 joints, max absolute error 7.58e-08
+PASS: 1274 inference ticks, 560 output fields, 112 control words. Peak absolute error 1.95e-07.
+Candidate endpoint headers and measured executor object verified
+case 0, axes (0.0, 0.0, 0.0), 16 joints, max absolute error 8.86e-08
+case 1, axes (0.05, 0.0, 0.0), 16 joints, max absolute error 1.95e-07
+case 2, axes (0.0, 0.05, 0.0), 16 joints, max absolute error 9.03e-08
+case 3, axes (0.0, 0.0, 0.05), 16 joints, max absolute error 1.35e-07
+case 4, axes (-0.05, 0.0, 0.0), 16 joints, max absolute error 1.35e-07
+case 5, axes (0.05, 0.05, 0.0), 16 joints, max absolute error 1.35e-07
+case 6, axes (0.35, 0.0, 0.0), 16 joints, max absolute error 7.58e-08
+PASS: 1274 inference ticks, 560 output fields, 112 control words. Peak absolute error 1.95e-07.
+Installed smoke test: base full
+Frames idle, stand, policy ramp, steady, damping: 21 800 150 12 3
+PASS base-full state machine: steady hip 80.0/2.0
+Installed smoke test: base edit
+Frames idle, stand, policy ramp, steady, damping: 21 800 150 12 3
+PASS base-edit state machine: steady hip 81.0/2.25
+Installed smoke test: trial full
+Frames idle, stand, policy ramp, steady, damping: 21 800 150 12 3
+PASS trial-full state machine: steady hip 80.0/2.0
+Installed smoke test: trial edit
+Frames idle, stand, policy ramp, steady, damping: 21 801 150 12 3
+PASS trial-edit state machine: steady hip 81.0/2.25
+PASS installed full: 960 fields compared, peak error 0
+PASS installed edit: 960 fields compared, peak error 0

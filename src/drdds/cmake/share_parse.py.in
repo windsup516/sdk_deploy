@@ -25,10 +25,12 @@ def decode(node):
 
 def launch(program, writer):
     streams = None
+    stats = None
     if "@S10_TEMPLATE_SCAN@" == "ON":
         import em
         import s10_templates
         streams = s10_templates.install(em)
+        stats = s10_templates.install_expressions(em)
     output = Path(__file__).with_name("trees.json")
     parse = parser.get_ast_from_idl_string
     inputs = {}
@@ -67,6 +69,9 @@ def launch(program, writer):
         with tmp.open("w", encoding="utf-8") as stream:
             json.dump({"grammar": parser.grammar, "trees": inputs}, stream)
         tmp.replace(output)
+    if stats is not None:
+        print("Jazzy EmPy code", Path(program).name, "reused", stats().hits,
+              "compiled", stats().misses)
     if streams is not None:
         print("Jazzy EmPy", Path(program).name, "templates", len(streams))
     print("Jazzy IDL", Path(program).name, "shared", reused,

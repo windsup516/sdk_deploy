@@ -120,7 +120,11 @@ measurements and functional comparisons.
 
 `-DS10_TEMPLATE_SCAN=ON` with shared IDL parsing lets each Jazzy generator
 scan an identical complete EmPy 3.3.4 string once per process. It keeps
-template tokens in memory. The interpreter still runs all tokens per
+template tokens in memory. An in-memory LRU also holds at most 512 compiled Python expressions and
+statement blocks for one invocation of EmPy 3.3.4. The keys contain the
+exact Python source and compilation mode, the cache contains no template
+output, and each execution uses its own current globals and locals.
+The interpreter still runs all tokens per
 message, including conditions and embedded expressions. Other versions
 keep their stock scanner. The comparison now reads both trees of generated
 sources, including implementation files that are never installed, and

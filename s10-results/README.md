@@ -57,6 +57,22 @@ colcon build --packages-up-to s10_sdk_deploy --cmake-args -DBUILD_PLATFORM=arm \
 4. 原版与优化版的全量和改参共四组，每组 224 次真实 ONNX 推理，检查 16 个关节的增益和 5 列输出。每对同参轨迹逐字节一致，改参后轨迹发生改变。策略稳定后第一轴增益从 80/2 变到 81/2.25。
 5. [另两组隔离 ROS 回环的执行步骤](https://github.com/windsup516/sdk_deploy/blob/c0bcb4a256bc608a43154bc9487a3bc41d2dcf36/.github/workflows/s10-compare.yml)采用独立测试程序与低速控制测试夹具，各 1,274 次推理，核对 560 个字段、112 个控制字，最大绝对误差 1.95 × 10⁻⁷。此项不计入编译耗时，也不等于完整主程序或实机验收。
 
+## 同一份 SDK 源码的第二轮与程序启动测试
+
+[执行记录](https://github.com/windsup516/sdk_deploy/actions/runs/50604480324) · [计时及输出摘录](50604480324.txt) · [测试脚本与重跑方式](https://github.com/windsup516/sdk_deploy/tree/7d718133ea7604601914721b2c5a8d8b6f35960c/build-study#installed-program-test) · [社区申请](https://developer.deeprobotics.cn/community/t/2-s10-sdk/409)
+
+在另一台 ARM64 运行器用相同命令重测。全量 54.863 → 11.009 秒，占 20.066%，约超出 0.036 秒。改参 35.669 → 0.883 秒，占 2.476%。两轮中的全量结果分布在门槛两侧，尚未证明稳定达标。提交 7d71813 与首轮 c0bcb4a 的 `src` 目录无差异。第二轮在计时之外保留全量安装程序的逐字节副本，用于改参后的对比。
+
+在上方复现步骤中将 `trial` 改成 `7d718133ea7604601914721b2c5a8d8b6f35960c`，执行后仅在断网、无设备映射的新容器中进行以下操作。挂载位置须与计时阶段一致。
+
+```bash
+docker run --rm --network none --cpus 4 --cap-drop=ALL \
+  -v "$PWD/base:/work/base:ro" -v "$PWD/trial:/work/trial:ro" -w /work \
+  "$image" bash trial/build-study/installed.sh
+```
+
+两个全量程序副本及两个改参安装程序均完成待机、起立、策略、阻尼和退出。四组分别使用独立的 ROS 域、伪终端键盘和合成关节、IMU、电池数据。每组记录 150 帧增益渐变和 12 帧稳定期输出。改参前后各对比 12 × 16 × 5 = 960 个字段，最大绝对差均为 0。四个第一轴增益实测从 80/2 变为 81/2.25。未连接机器人，未检查行走表现。
+
 ## 待官方核对
 
 请在同一台 S10 上确认实际 ROS 发行版与镜像条件，固定工具链、并行度和缓存条件，分组复测两项耗时。再核对安装版键盘、手柄及 DDS 通道，策略增益生效情况和长时间运行表现。未在实物设备上运行本测试。
