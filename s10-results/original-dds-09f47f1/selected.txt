@@ -1,0 +1,54 @@
+Identical source: interface/robot/robot_interface.h
+Identical source: interface/robot/hardware/dds_interface.hpp
+Identical source: interface/robot/hardware/s10_interface.hpp
+Identical source: interface/user_command/dds_command_interface.hpp
+Identical source: state_machine/state_machine_base.h
+=== base full ===
+Elapsed full 56.915477012
+Installed files: 578
+=== base edit ===
+Elapsed edit 38.41351537500002
+Installed files: 578
+=== trial full ===
+Elapsed full 30.814324426999974
+Installed files: 578
+=== trial edit ===
+Elapsed edit 1.2411396990000014
+Installed files: 578
+full: 56.915 -> 30.814 s, ratio 54.141%
+edit: 38.414 -> 1.241 s, ratio 3.231%
+PASS component inputs: controller, gamepad, parameters, typed DDS, rclcpp publisher/subscription
+PASS base-full state machine: steady hip 80.0/2.0
+PASS base-edit state machine: steady hip 81.0/2.25
+PASS trial-full state machine: steady hip 80.0/2.0
+PASS trial-edit state machine: steady hip 81.0/2.25
+PASS installed full: 960 fields compared, peak error 0
+PASS installed edit: 960 fields compared, peak error 0
+Identical source: interface/robot/robot_interface.h
+Identical source: interface/robot/hardware/dds_interface.hpp
+Identical source: interface/robot/hardware/s10_interface.hpp
+Identical source: interface/user_command/dds_command_interface.hpp
+Identical source: state_machine/state_machine_base.h
+=== trial full ===
+Elapsed full 31.12738420400001
+Installed files: 578
+=== trial edit ===
+Elapsed edit 1.1958502769999768
+Installed files: 578
+=== base full ===
+Elapsed full 57.156711873000006
+Installed files: 578
+=== base edit ===
+Elapsed edit 36.95233280999997
+Installed files: 578
+full: 57.157 -> 31.127 s, ratio 54.460%
+edit: 36.952 -> 1.196 s, ratio 3.236%
+PASS component inputs: controller, gamepad, parameters, typed DDS, rclcpp publisher/subscription
+PASS base-full state machine: steady hip 80.0/2.0
+PASS base-edit state machine: steady hip 81.0/2.25
+PASS trial-full state machine: steady hip 80.0/2.0
+PASS trial-edit state machine: steady hip 81.0/2.25
+PASS installed full: 960 fields compared, peak error 0
+PASS installed edit: 960 fields compared, peak error 0
+PASS app-only full: gain object, linked and installed executable match
+PASS app-only edit: gain object, linked and installed executable match

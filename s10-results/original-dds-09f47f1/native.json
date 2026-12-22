@@ -1,0 +1,45 @@
+{
+ "commit": "09f47f192d64de7163923ee14c3e5f9ca74ef70a",
+ "url": "https://github.com/windsup516/sdk_deploy/actions/runs/51029690387",
+ "order": [
+  "base-first",
+  "trial-first"
+ ],
+ "timings": [
+  {
+   "base_full": 56.915477012,
+   "base_edit": 38.41351537500002,
+   "trial_full": 30.814324426999974,
+   "trial_edit": 1.2411396990000014,
+   "full_ratio": 0.5414050104596877,
+   "full_goal": false,
+   "full_margin_s": -19.431229024599972,
+   "edit_ratio": 0.0323099744161335,
+   "edit_goal": true,
+   "edit_margin_s": 2.6002118385000004
+  },
+  {
+   "trial_full": 31.12738420400001,
+   "trial_edit": 1.1958502769999768,
+   "base_full": 57.156711873000006,
+   "base_edit": 36.95233280999997,
+   "full_ratio": 0.5445971817476808,
+   "full_goal": false,
+   "full_margin_s": -19.69604182940001,
+   "edit_ratio": 0.03236196976111771,
+   "edit_goal": true,
+   "edit_margin_s": 2.4993830040000207
+  }
+ ],
+ "restored": [
+  "interface/robot/hardware/dds_interface.hpp",
+  "interface/robot/hardware/s10_interface.hpp",
+  "interface/robot/robot_interface.h",
+  "interface/user_command/dds_command_interface.hpp",
+  "state_machine/state_machine_base.h"
+ ],
+ "installed_comparisons": 4,
+ "fields_per_comparison": 960,
+ "peak_error": 0,
+ "physical_robot": false
+}
