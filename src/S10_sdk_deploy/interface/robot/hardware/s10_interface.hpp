@@ -16,11 +16,7 @@ protected:
             ++cnt;
             usleep(1000);
 
-#ifdef S10_COMPACT_ENDPOINTS
-            s10wire::spin_some(this->get_node());
-#else
             rclcpp::spin_some(this->get_node());
-#endif
             current_joint_pos = this->GetJointPosition();
             for (int i = 0; i < dof_num_; ++i) {
                 if (!data_updated_[i] && current_joint_pos(i) != last_joint_pos(i) &&

@@ -12,6 +12,14 @@ diff -qr base/src/drdds/msg trial/src/drdds/msg
 diff -qr base/src/drdds/srv trial/src/drdds/srv
 diff -qr base/src/S10_sdk_deploy/third_party trial/src/S10_sdk_deploy/third_party
 diff -qr base/src/S10_sdk_deploy/policy trial/src/S10_sdk_deploy/policy
+for file in interface/robot/robot_interface.h \
+        interface/robot/hardware/dds_interface.hpp \
+        interface/robot/hardware/s10_interface.hpp \
+        interface/user_command/dds_command_interface.hpp \
+        state_machine/state_machine_base.h; do
+    cmp "base/src/S10_sdk_deploy/$file" "trial/src/S10_sdk_deploy/$file"
+    echo "Identical source: $file"
+done
 uname -m
 nproc
 cmake --version
@@ -36,7 +44,7 @@ case "${S10_ORDER:-base-first}" in
 esac
 extra=()
 if [ "$ARCH" != arm ]; then
-    extra=(-DS10_OVERLAP=ON -DS10_COMPACT_ENDPOINTS=ON -DS10_BATCH_GENERATED=ON
+    extra=(-DS10_OVERLAP=ON -DS10_BATCH_GENERATED=ON
            -DS10_PARALLEL_IDL=ON -DS10_STAGE_LINK=ON -DS10_SHARE_PARSE=ON
            -DS10_NATIVE_CONFIG=ON -DS10_TEMPLATE_SCAN=ON)
 fi

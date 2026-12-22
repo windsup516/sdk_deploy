@@ -12,9 +12,6 @@
 #pragma once
 
 #include "state_base.h"
-#if defined(S10_SPLIT_COMPONENTS) && defined(S10_COMPACT_ENDPOINTS)
-#include <rclcpp/utilities.hpp>
-#endif
 #include "safe_controller.hpp"
 
 class TimeTool {
@@ -111,11 +108,7 @@ public:
 
     virtual void Run() {
         run_thread_ = std::thread(&StateMachineBase::RunThread, this);
-#ifdef S10_COMPACT_ENDPOINTS
-        s10wire::spin(ri_ptr_->get_node());
-#else
         rclcpp::spin(ri_ptr_->get_node());
-#endif
 
         if (run_thread_.joinable()) 
             run_thread_.join();

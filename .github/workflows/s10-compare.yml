@@ -1,7 +1,7 @@
-name: S10 native ARM build comparison
+name: S10 original DDS ARM comparison
 on:
   push:
-    branches: [s10/jazzy-lean]
+    branches: [study/s10-original-dds]
     paths:
       - "src/drdds/**"
       - "src/S10_sdk_deploy/**"
@@ -34,7 +34,6 @@ jobs:
           docker run --rm --network none --cpus 4 -e S10_PROFILE_CONFIG=1 -v "$RUNNER_TEMP/s10:/work" -w /work \
             ros:jazzy-ros-base bash trial/build-study/measure.sh
       - name: Check the published low-speed SDK overlay on isolated loopback
-        if: always() && !cancelled()
         shell: bash
         run: |
           set -euo pipefail
@@ -48,13 +47,6 @@ jobs:
           python3 -B "$src/project/tests/ros/check_test.py"
           docker run --rm --network none --cpus 4 -v "$src:/fixture:ro" \
             ros:jazzy-ros-base bash /fixture/project/tests/ros/run.sh /fixture/sdk
-      - name: Check the measured Jazzy executor and five subscriptions on a second isolated loopback
-        shell: bash
-        run: |
-          set -euo pipefail
-          docker run --rm --network none --cpus 4 \
-            -v "$RUNNER_TEMP/gait:/fixture:ro" -v "$RUNNER_TEMP/s10/trial:/trial:ro" \
-            ros:jazzy-ros-base bash /trial/build-study/compact-loopback.sh
       - name: Drive the four measured applications through their full state machines on isolated loopback
         shell: bash
         run: |

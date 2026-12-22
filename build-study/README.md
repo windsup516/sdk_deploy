@@ -1,3 +1,8 @@
+> **Original DDS comparison only.** This experimental branch is not the timed 6e4fd03 submission.
+> No new hardware or speed claim is made here. Both protected comparisons use fresh trees and the
+> original application endpoints. See [the test protocol](ORIGINAL-DDS.md). Older compact-adapter
+> instructions below describe the historical branch, not a supported option in this checkout.
+
 # S10 SDK build measurements
 
 Work in progress for [Deep Robotics open challenge 2](https://developer.deeprobotics.cn/community/t/337).

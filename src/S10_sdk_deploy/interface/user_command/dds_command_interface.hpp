@@ -14,11 +14,7 @@
 #include "user_command_interface.h"
 #include "drdds/msg/steer.hpp"
 #include "std_msgs/msg/string.hpp"
-#ifdef S10_COMPACT_ENDPOINTS
-#include "s10_endpoints.hpp"
-#else
 #include "rclcpp/rclcpp.hpp"
-#endif
 
 #include <chrono>
 #include <cstring>
@@ -32,14 +28,9 @@ using namespace types;
 
 class DdsCommandInterface : public UserCommandInterface {
 private:
-    std::shared_ptr<rclcpp::Node> node_;
-#ifdef S10_COMPACT_ENDPOINTS
-    s10wire::Input steer_sub_;
-    s10wire::Input key_sub_;
-#else
+    rclcpp::Node::SharedPtr node_;
     rclcpp::Subscription<drdds::msg::Steer>::SharedPtr steer_sub_;
     rclcpp::Subscription<std_msgs::msg::String>::SharedPtr key_sub_;
-#endif
 
     std::mutex cmd_mutex_;
 
@@ -116,7 +107,7 @@ public:
      * @brief 设置 ROS 2 节点（需在 Start 前调用）
      * @param node  共享的 rclcpp 节点指针
      */
-    void SetNode(std::shared_ptr<rclcpp::Node> node) {
+    void SetNode(rclcpp::Node::SharedPtr node) {
         node_ = node;
     }
 
@@ -127,14 +118,6 @@ public:
         }
 
         // 订阅 /STEER 话题（轴指令），参考 basic_server 发出端
-#ifdef S10_COMPACT_ENDPOINTS
-        steer_sub_ = s10wire::subscribe<drdds::msg::Steer>(node_, "/STEER",
-            std::bind(&DdsCommandInterface::SteerCallback, this, std::placeholders::_1));
-
-        // 订阅 /GAMEPAD_KEY 话题（按键），参考 basic_server 发出端
-        key_sub_ = s10wire::subscribe<std_msgs::msg::String>(node_, "/GAMEPAD_KEY",
-            std::bind(&DdsCommandInterface::KeyCallback, this, std::placeholders::_1));
-#else
         steer_sub_ = node_->create_subscription<drdds::msg::Steer>(
             "/STEER", 10,
             std::bind(&DdsCommandInterface::SteerCallback, this, std::placeholders::_1));
@@ -143,7 +126,6 @@ public:
         key_sub_ = node_->create_subscription<std_msgs::msg::String>(
             "/GAMEPAD_KEY", 10,
             std::bind(&DdsCommandInterface::KeyCallback, this, std::placeholders::_1));
-#endif
 
         std::cout << "\n╔════════════════════════════════════════════════╗\n"
                   << "║              DDS COMMAND INTERFACE              ║\n"

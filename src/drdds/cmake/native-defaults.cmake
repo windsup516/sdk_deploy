@@ -11,7 +11,7 @@ if(BUILD_PLATFORM STREQUAL "arm" AND "$ENV{ROS_DISTRO}" STREQUAL "jazzy"
 endif()
 option(S10_JAZZY_WORKSPACE "Use the native two-package ARM build" ${_s10_pair})
 if(S10_JAZZY_WORKSPACE AND _s10_pair)
-  foreach(_option OVERLAP STAGE_LINK COMPACT_ENDPOINTS BATCH_GENERATED
+  foreach(_option OVERLAP STAGE_LINK BATCH_GENERATED
       PARALLEL_IDL SHARE_PARSE TEMPLATE_SCAN NATIVE_CONFIG)
     if(NOT DEFINED S10_${_option})
       set(S10_${_option} ON)
