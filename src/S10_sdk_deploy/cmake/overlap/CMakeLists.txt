@@ -52,6 +52,17 @@ if(S10_BATCH_GENERATED)
   # definitions with the controller, and query its existing feedback
   # object without pulling matrix templates into the JSON input unit.
   target_compile_definitions(s10_transport PRIVATE S10_COMPONENT_CORE_ONLY=1)
+  # Change ownership of template instantiations only in the native Jazzy
+  # batch build. The unmodified SDK still calls all five original factories.
+  option(S10_PARTITION_TYPED "Split Jazzy Node template instantiation across objects"
+    ${S10_JAZZY_WORKSPACE})
+  if(S10_PARTITION_TYPED)
+    set(_typed_units typed/telemetry.cpp typed/auxiliary.cpp typed/commands.cpp)
+    set_source_files_properties(${_typed_units} PROPERTIES SKIP_UNITY_BUILD_INCLUSION ON)
+    target_sources(s10_transport PRIVATE ${_typed_units})
+    set_property(TARGET s10_transport PROPERTY UNITY_BUILD_CODE_BEFORE_INCLUDE
+      "#include \"${CMAKE_CURRENT_SOURCE_DIR}/typed/uses.hpp\"")
+  endif()
   target_sources(s10_compute PRIVATE feedback.cpp)
   set_target_properties(s10_compute PROPERTIES UNITY_BUILD ON UNITY_BUILD_MODE GROUP
     UNITY_BUILD_CODE_BEFORE_INCLUDE "#define S10_CONTROL_MATH 1")

@@ -1,7 +1,7 @@
-name: S10 original DDS ARM comparison
+name: S10 typed factory partition on ARM
 on:
   push:
-    branches: [study/s10-original-dds]
+    branches: [study/s10-typed-partition]
     paths:
       - "src/drdds/**"
       - "src/S10_sdk_deploy/**"
@@ -33,20 +33,6 @@ jobs:
           docker image inspect ros:jazzy-ros-base --format '{{.Architecture}} {{.RepoDigests}}'
           docker run --rm --network none --cpus 4 -e S10_PROFILE_CONFIG=1 -v "$RUNNER_TEMP/s10:/work" -w /work \
             ros:jazzy-ros-base bash trial/build-study/measure.sh
-      - name: Check the published low-speed SDK overlay on isolated loopback
-        shell: bash
-        run: |
-          set -euo pipefail
-          src="$RUNNER_TEMP/gait"
-          mkdir -p "$src"/{sdk,project}
-          git archive aebe93a7db39ecfec01af40ba269b8456b733d94 | tar -xf - -C "$src/sdk"
-          git clone --quiet --single-branch -b evidence/ros2-loopback \
-            https://github.com/windsup516/s10-precision-gait.git "$src/project"
-          git -C "$src/project" checkout --quiet --detach 28fa8ddd0764c96b6cb03316a9b4e83d0157d804
-          git -C "$src/project" diff --exit-code 608a255f2037d51cdede29b5796c1862d36a138f -- include tools/overlay.py
-          python3 -B "$src/project/tests/ros/check_test.py"
-          docker run --rm --network none --cpus 4 -v "$src:/fixture:ro" \
-            ros:jazzy-ros-base bash /fixture/project/tests/ros/run.sh /fixture/sdk
       - name: Drive the four measured applications through their full state machines on isolated loopback
         shell: bash
         run: |

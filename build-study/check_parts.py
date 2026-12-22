@@ -35,6 +35,9 @@ def check(stage):
     flags = (stage / "CMakeFiles/s10_transport.dir/flags.make").read_text()
     if "S10_COMPACT_ENDPOINTS" in flags:
         raise ValueError("Unexpected compact transport definition")
+    contains(transport, "typed/uses.hpp", "typed/bound_subscription.hpp")
+    from check_partitions import check_partitions
+    check_partitions(stage / "CMakeFiles/s10_transport.dir")
     print("PASS component inputs: controller, gamepad, parameters, typed DDS, rclcpp publisher/subscription")
 
 if __name__ == "__main__":
